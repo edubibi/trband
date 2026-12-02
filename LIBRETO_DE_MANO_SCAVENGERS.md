@@ -206,14 +206,16 @@ pongo mi precio a tu puta trinchera.
 Diez años mirando los números verdes,  
 quien juega a sentir es el gil que se pierde.  
 
+**CORO:**
 ¡Nos llaman Los Frozen, el frío en la piel!  
 ¡El mundo es de acero, vosotros de papel!  
 Zero emoción, cero perdón,  
 tenemos la pasta, tenemos el control.  
 
+**DONALD:**
 Firmamos la compra, subimos la tasa,  
 desahucio al bohemio que estorba en la plaza.  
-Me río en sus caras, me río en su arte,  
+Me río en su cara, me río en su arte,  
 si no hay beneficio te parto en dos partes.  
 El suelo del puerto ya tiene mi sello,  
 mañana los bulldozers van a su cuello.  
@@ -246,6 +248,11 @@ tenemos la pasta, tenemos el control.
 *(Solo de guitarra eléctrica)*  
 
 **DONALD:**
+¡Nos llaman Los Frozen, el frío en la piel!  
+¡El mundo es de acero, vosotros de papel!  
+Zero emoción, cero perdón,  
+tenemos la pasta, tenemos el control.  
+
 Megan, pulsa la tecla. Mañana no queda nada.
 
 ---
@@ -271,6 +278,7 @@ donde la lluvia golpea la red.
 Allí abajo la gente se atreve a vivir,  
 mientras yo aquí arriba solo aprendo a fingir.  
 
+**MEGAN Y CORO:**
 Un segundo de luz que no puedo comprar,  
 un latido de fuego que empieza a temblar...  
 ¿Quién me va a enseñar a respirar?  
@@ -290,13 +298,14 @@ solo pido un segundo para tocar la realidad.
 Bajar a la calle, pisar el dolor,  
 cambiar este invierno por un poco de calor.  
 
+**MEGAN Y CORO:**
 Sola en mi jaula de cristal,  
 donde sentir es un delito capital.  
 Me enseñaron a mandar, me enseñaron a callar...  
 ¿y quién me enseña a respirar?  
 Dime quién me va a salvar  
 de este frío que no puedo parar...  
-Sola en mi jaula de cristal.  
+Sola en mi jaula de cristal...  
 
 Un cristal tan frío...  
 tan difícil de romper.
@@ -315,8 +324,12 @@ tan difícil de romper.
 **HUGO:**
 Brindan con champán en la planta real,  
 firmando la sentencia de nuestro arrabal.  
+
+**LAURA:**
 Creen que esta noche la fiesta es para ellos,  
 cenando de etiqueta contando los destellos.  
+
+**HUGO:**
 Tienen la pasta, tienen el poder...  
 ¡pero esta noche van a tener que correr!  
 
@@ -324,6 +337,8 @@ Tienen la pasta, tienen el poder...
 Tengo un vestido negro que robé de un desván,  
 la llave de servicio del viejo furgón de pan.  
 Ni alfombra roja, ni lista oficial:  
+
+**HUGO:**
 ¡entramos por la puerta del personal!  
 Pajarita torcida, púa en el tacón,  
 ¡vamos a meterles el barro en su salón!  
@@ -337,9 +352,9 @@ Un, dos, tres... ¡a romper el telón!
 ¡Invitados sin invitación!  
 ¡Rompemos la regla, saltamos el guion!  
 Cierren las puertas, llamen al control,  
-¡esta noche en su palacio manda el rock and roll!  
+¡Esta noche en su palacio manda el rock and roll!  
 Sin pedir permiso, sin pedir perdón...  
-¡somos los CREW en su salón!  
+¡Somos los CREW en su salón!  
 ¡Invitados sin invitación!  
 
 **HUGO Y LAURA:**
@@ -355,26 +370,26 @@ Que sirvan el postre, que guarden el caviar,
 ¡Invitados sin invitación!  
 ¡Rompemos la regla, saltamos el guion!  
 Cierren las puertas, llamen al control,  
-¡esta noche en su palacio manda el rock and roll!  
+¡Esta noche en su palacio manda el rock and roll!  
 Sin pedir permiso, sin pedir perdón...  
-¡somos los Crew en su salón!  
+¡Somos los Crew en su salón!  
 ¡Invitados sin invitación!  
 
 *(Solo de guitarra eléctrica)*  
 
 **HUGO:** Callejón trasero... montacargas dos...  
 **LAURA:** Luces de cocina, apagando el visor...  
-**HUGO:** Tres...  
-**LAURA:** Dos...  
-¡UNO...!  
+**HUGO:** Tres... Dos...  
+
+**LAURA:**
 
 **TODOS:**
 ¡Invitados sin invitación!  
 ¡Rompemos la regla, saltamos el guion!  
 Cierren las puertas, llamen al control,  
-¡esta noche en su palacio manda el rock and roll!  
+¡Esta noche en su palacio manda el rock and roll!  
 Sin pedir permiso, sin pedir perdón...  
-¡somos los Crew en su salón!  
+¡Somos los Crew en su salón!  
 ¡Invitados sin invitación!  
 ¡IN-VI-TA-DOS SIN IN-VI-TA-CIÓN!
 
@@ -407,11 +422,13 @@ Hay un latido vivo tras tu máscara de seda...
 dime quién te calla, dime quién te frena.  
 
 **MEGAN:**
-
 ¿Quién eres tú para entrar en mi prisión?  
 ¿Quién te dio el derecho a exigir mi corazón?  
 Miras mi vestido creyendo que soy fría...  
 ¡y llevo diez inviernos ahogándome en su orilla!  
+
+**DONALD:** Megan, cállate y baja de ahí.  
+¡Seguridad, echad a esta basura!  
 
 **LAURA Y MEGAN:**
 **LAURA:** ¡Mírame a los ojos, no bajes la voz!  
@@ -446,17 +463,29 @@ Buscando un lugar donde ir
 Unos llegan solo de paso  
 Otros quieren compartir  
 
+**LAURA:**
 No pretendo hablar por nadie  
+
+**HUGO:**
 Solo cuento lo que sentí  
-Y al abrirme con la gente  
-Algo en común descubrí  
 
 **LAURA:**
+Y al abrirme con la gente  
+
+**LOS DOS:**
+Algo en común descubrí  
+
+**HUGO:**
 Aprendí que el tiempo muestra  
 Quién se queda junto a ti  
+
+**LAURA:**
 Hay caminos que se cruzan  
 Y otros que no vuelven a abrir  
+
 Un acorde y todo es claro  
+
+**LOS DOS:**
 Cuando el mundo va a caer  
 Solo importa quién te nombra  
 Cuando ya no puedes ver  
@@ -479,13 +508,16 @@ Y otros volver a encender
 Algunos llegan sin prisa  
 Y se quedan al caer  
 
-**LAURA:**
 No digo que a todos les pase  
 Solo cuento lo que viví  
+
+**LAURA:**
 Pero al hablarlo con otros  
+
+**LOS DOS:**
 Todos sienten algo así  
 
-**TODOS:**
+**TODOS:** *(Con palmas)*  
 Quienes siguen cuando cae la luz  
 Quienes llegan cuando falta voz  
 No prometo entenderlo siempre  
@@ -518,9 +550,9 @@ No prometo entenderlo siempre
 Pero sé quién me sostuvo hoy  
 
 **HUGO:**
-*(Amigos, amigos)*  
 Un gesto de verdad  
 Puede ser de ti  
+
 *(Solo de guitarra eléctrica desvaneciéndose)*  
 
 **TODOS:**
@@ -530,7 +562,10 @@ No prometo entenderlo siempre
 Pero sé quién me sostuvo hoy  
 Quienes siguen cuando cae la luz  
 Quienes llegan cuando falta voz  
+
 No prometo entenderlo siempre  
+
+**LAURA:**
 Pero sé quién me sostuvo hoy
 
 ---
@@ -564,21 +599,26 @@ Donald manda aquí
 Nadie va a salir  
 Bang bang bang!  
 
+Donald es la ley  
+Donald manda aquí  
+Nadie va a salir  
+Bang bang bang!  
+
 **DONALD:**
-Cierrad las tres salidas, tumbad ya ese portón,  
+Cerrad las tres salidas, tumbad ya ese portón,  
 quiero a mis hombres armados reventando el furgón.  
 ¿Se creían que mi fiesta se podía sabotear?  
 ¡Les voy a enseñar el precio que van a tener que pagar!  
 Tengo comprada la prensa, tengo comprado al juez,  
 buscadme a Megan ahora, sacadla del andén.  
 Y al que mueva una ceja o intente resistir...  
-¡le meto tres tiros limpios!  
+¡Le meto tres tiros limpios!  
 ¡Bang bang bang!  
 
 **CORO:**
 Limpia, limpia  
 Fuego, fuego  
-¡cero tregua al muelle ya!  
+¡Cero tregua al muelle ya!  
 
 **DONALD:**
 Cortad de cuajo la luz de toda la terminal,  
@@ -586,7 +626,7 @@ que no se escape una rata nadando por el canal.
 Meted las excavadoras, traed botes de gas,  
 a ver si esos muertos de hambre dan un solo paso más.  
 Quiero a ese Hugo de rodillas tragándose su rencor,  
-aquí no hay arte ni música, ¡aquí manda el inversor!  
+aquí no hay arte ni música, ¡Aquí manda el inversor!  
 ¡Tumbad el almacén!  
 ¡Bang bang bang!  
 
@@ -600,7 +640,8 @@ Cerco, cerco
 ¿Pensabais que esta torre se levantó con perdón?  
 ¡Yo no negocio con chusma de muelle!  
 ¡Quien me torea en mi propia casa...  
-¡acaba bajo tierra!  
+¡Acaba bajo tierra!  
+
 ¡Bang bang bang!  
 
 *(Solo de guitarra eléctrica)*  
@@ -638,7 +679,10 @@ Bang bang bang!
 Donald tiene el mando  
 Donald es el rey  
 ¡Se acabó su libertad!  
-¡Bang! ¡Bang! ¡BANG!
+¡Bang! ¡Bang! ¡BANG!  
+
+¡Bang bang bang!  
+¡Bang bang bang!
 
 ---
 
@@ -669,6 +713,7 @@ y es la primera vez que respiro de verdad.
 **LAURA Y MEGAN:** Si el mundo se derrumba antes de amanecer...  
 ¡esta noche no hay miedo a caer!  
 
+**LAURA, MEGAN Y CORO:**
 ¡Abrázame fuerte bajo el temporal!  
 ¡Que el hierro se quiebre, que arda el cristal!  
 Me dijeron que la calle era salvaje...  
@@ -685,6 +730,7 @@ Si la rabia de Donald nos viene a buscar,
 Que vengan sus blindados, que cerquen el andén,  
 ¡no hay oro en esa torre que compre nuestra piel!  
 
+**LAURA, MEGAN Y CORO:**
 ¡Abrázame fuerte bajo el temporal!  
 ¡Que el hierro se quiebre, que arda el cristal!  
 Me dijeron que la calle era salvaje...  
@@ -698,6 +744,7 @@ Si la rabia de Donald nos viene a buscar,
 **LAURA:** ...tu voz me rescató.  
 **LAURA Y MEGAN:** ¡Dos orillas del río que la noche juntó!  
 
+**LAURA, MEGAN Y CORO:**
 ¡Abrázame fuerte bajo el temporal!  
 *(Bajo el temporal)*  
 ¡Que arda el cristal!  
@@ -813,29 +860,40 @@ Habéis roto las cadenas, habéis roto el portón...
 **LAURA:**
 ¡De pie, Dissonance, apretad los dientes!  
 ¡Que sientan la fuerza de los valientes!  
+
+**HUGO:**
 Con pies de plomo y baquetas de nogal,  
+
+**TODOS:**
 ¡no van a callarnos con su gas lacrimógeno ni su metal!  
 
+**HUGO:**
 Vienen con blindados, vienen con rencor,  
-quieren apagar a golpes nuestro tambor...  
+quieren apagar a golpes nuestro swing...  
 ¡Pero antes de rendirnos en este rincón...  
+
+**TODOS:**
 ¡VERÁN ARDER EL SALÓN!  
 
 **CORO:**
 ¡LA NOCHE DEL FUEGO! ¡NO VAMOS A CEDER!  
-¡Si cae el almacén, moriremos de pie!  
+¡Si cae el almacén, moriremos de frente!  
 ¡Golpe tras golpe, hierro contra voz,  
 no hay miedo al tirano ni a su falso dios!  
+
+**LAURA:**
 ¡LA NOCHE DEL FUEGO! ¡VAMOS A RESISTIR!  
-¡Si nos quitan la casa... nos van a tener que oír!  
+¡Si nos quitan la casa...  
+
+**TODOS:**
+nos van a tener que oír!  
 
 **HUGO Y LAURA:**
 **HUGO:** ¡Tiraron mi ampli, quebraron mi atril!  
 **LAURA:** ¡Te cubro la espalda frente al guardia civil!  
-**HUGO:** ¡No toques mis notas, no toques mi fe!  
-**LAURA:** ¡Diles que la calle no besa sus pies!  
+**CORO:** ¡No toques mis notas, no toques mi fe!  
+**HUGO Y CORO:** ¡Diles que la calle no besa sus pies!  
 
-**CORO:**
 ¡Resiste el muelle! ¡Resiste el canal!  
 ¡Resiste el verso contra su metal!  
 ¡Uno, dos, tres, no van a pasar!  
@@ -843,10 +901,17 @@ no hay miedo al tirano ni a su falso dios!
 
 *(Solo de guitarra eléctrica)*  
 
+**TODOS:**
 ¡LA NOCHE DEL FUEGO! ¡NO VAMOS A CEDER!  
+
+**HUGO:**
 ¡Si cae el almacén, moriremos de pie!  
+
+**HUGO Y CORO:**
 ¡Golpe tras golpe, hierro contra voz,  
-no hay miedo al tirano ni a su falso dios!  
+no hay miedo al tirano ni a su falso deidad!  
+
+**LAURA Y TODOS:**
 ¡LA NOCHE DEL FUEGO! ¡VAMOS A RESISTIR!  
 ¡Si nos quitan la casa... nos van a tener que oír!  
 
@@ -881,10 +946,10 @@ a cobrarse la fiesta del patrón.
 que no me asusta vuestro bulldozer!  
 
 **LAURA:**
-¡Así te quería yo ver, cojones!  
+¡Así te quería yo ver, con reaños!  
 ¡Basta de lloriquear en el rincón!  
-He contado a la Crew en la trinchera  
-y no falta ni un solo cabrón.  
+He contado a la Banda en la trinchera  
+y no falta ni un solo ni dos.  
 Donald cree que nos ha dejado mudos...  
 ¡y le vamos a meter el amplificador en el salón!  
 
@@ -910,13 +975,21 @@ Creíais que el fuego nos iba a enterrar...
 *(Solo de guitarra eléctrica)*  
 
 **HUGO:**
-Donald... escucha bien este acorde mayor.  
+Donald... escucha bien este acorde...  
 
 **LAURA:**
 Porque es el último que vas a oír en paz.  
 
-**HUGO Y LAURA:**
+**HUGO:**
 ¡AQUÍ NO SE RINDE NADIE!  
+
+**TODOS:**
+¡QUE ARDA EL PUERTO, QUE ARDA EL METAL!  
+¡A ver quién tiene agallas de hacernos callar!  
+Creíais que el fuego nos iba a enterrar...  
+¡Y NOS HABÉIS DADO GANAS DE PELEAR!  
+¡Romped lo que queráis, cobardes!  
+¡ESTE BLUES OS VA A APLASTAR!  
 
 ¡QUE ARDA EL PUERTO, QUE ARDA EL METAL!  
 ¡A ver quién tiene agallas de hacernos callar!  
@@ -940,24 +1013,25 @@ Creíais que el fuego nos iba a enterrar...
 #### 🎙️ Letra del Tema:
 
 **MEGAN:** He bajado corriendo las sesenta plantas,  
-**MEGAN:** he tirado mi pase de seguridad.  
-**MEGAN:** Llego tarde al asedio, pero estoy aquí descalza...  
-**MEGAN:** con las manos vacías y buscando verdad.  
-**MEGAN:** Donald cree que la torre lo puede comprar todo...  
-**MEGAN:** ¡pero yo elijo estar en el barro y la sal!  
+he tirado mi pase de seguridad.  
+Llego tarde al asedio, pero estoy aquí descalza...  
+con las manos vacías y buscando verdad.  
+
+**MEGAN HABLADO:** Donald cree que la torre lo puede comprar todo...  
+¡pero yo elijo estar en el barro y la sal!  
 
 **LAURA:** Mírala, estamos juntas frente a la niebla,  
-**LAURA:** ha cruzado la noche para dar la cara.  
-**LAURA:** Ya no hay bandos de plata contra bandos de arrabal:  
-**LAURA:** ¡hay quien vende su sangre y quien sabe sangrar!  
+ha cruzado la noche para dar la cara.  
+Ya no hay bandos de plata contra bandos de arrabal:  
+**HUGO:** ¡hay quien vende su sangre y quien sabe sangrar!  
 **LAURA:** Ven aquí a mi lado, ponte de pie...  
-**LAURA:** ¡que empiece la CIUDAD a temblar!  
+**TODOS:** ¡que empiece la CIUDAD a temblar!  
 
 **HUGO:** Ya no busco fantasmas en la oscuridad,  
-**HUGO:** ni me asusta la sombra de aquel tribunal.  
-**HUGO:** Nos quemaron las tablas, nos tumbaron el techo...  
-**HUGO:** ¡pero han despertado a una fiera en el pecho!  
-**HUGO:** Si la torre nos busca... ¡nos va a encontrar!  
+ni me asusta la sombra de aquel tribunal.  
+Nos quemaron las tablas, nos tumbaron el techo...  
+¡pero han despertado a una fiera en el pecho!  
+Si la torre nos busca... ¡nos va a encontrar!  
 
 **MEGAN:** ¡Ya no hay jaula que me ate!  
 **LAURA:** ¡Ya no hay miedo al combate!  
@@ -965,11 +1039,11 @@ Creíais que el fuego nos iba a enterrar...
 **TODOS:** ¡QUE VENGAN A VER LA CIUDAD DESPERTAR!  
 
 **TODOS:** ¡NO HAY VUELTA ATRÁS! ¡LA SUERTE ESTÁ ECHADA!  
-**TODOS:** ¡Hoy la noche del puerto se viste de espada!  
-**TODOS:** ¡Que cierren sus bancos, que apaguen su red!  
-**TODOS:** ¡ESTA VEZ ES LA CALLE LA QUE TIENE LA SED!  
+¡Hoy la noche del puerto se viste de espada!  
+¡Que cierren sus bancos, que apaguen su red!  
+**HUGO Y TODOS:** ¡ESTA VEZ ES LA CALLE LA QUE TIENE LA SED!  
 **TODOS:** ¡No hay vuelta atrás, rompemos el guion!  
-**TODOS:** ¡Mil gargantas latiendo en un solo corazón!  
+¡Mil gargantas latiendo en un solo corazón!  
 
 **MEGAN:** Mañana a las doce frente a su cristal...  
 **LAURA:** ...bajará la marea de cada arrabal.  
@@ -978,15 +1052,16 @@ Creíais que el fuego nos iba a enterrar...
 
 *(Solo de guitarra eléctrica)*  
 
-**MEGAN:** No podréis acallar... la verdad...  
-**LAURA:** Nadie compra la piel... nadie más...  
+**MEGAN Y TODOS:** No podréis acallar... la verdad...  
+**LAURA Y TODOS:** Nadie compra la piel... nadie más...  
 **HUGO:** ¿Es que no nos oís? ¡Vais a tener que oír!  
 **TODOS:** ¡LA CIUDAD ENTERA SE PONE DE PIE!  
 
 **TODOS:** ¡NO HAY VUELTA ATRÁS! ¡LA SUERTE ESTÁ ECHADA!  
-**TODOS:** ¡Hoy la noche del puerto se viste de espada!  
-**TODOS:** ¡Que cierren sus bancos, que apaguen su red!  
-**TODOS:** ¡ESTA VEZ ES LA CALLE LA QUE TIENE LA SED!  
+¡Hoy la noche del puerto se viste de espada!  
+**HUGO Y TODOS:** ¡Que cierren sus bancos, que apaguen su red!  
+¡ESTA VEZ ES LA CALLE LA QUE TIENE LA SED!  
+
 **TODOS:** ¡NO HAY VUELTA ATRÁS!  
 **TODOS:** ¡NO HAY VUELTA ATRÁS!  
 
@@ -1013,11 +1088,14 @@ Creíais que el fuego nos iba a enterrar...
 Son las seis de la mañana en el asfalto,  
 se apagan las farolas del arrabal.  
 No venimos a pedir ningún rescate,  
-venimos a cobrar la dignidad.  
+**DUO:** venimos a cobrar la dignidad.  
+
+**LAURA:**
 Traemos baquetas contra sus fusiles,  
 cables de cobre y hambre de cantar.  
-Asómate al balcón, mira la calle:  
-la marea no se va a retirar.  
+Asómate al balcón,  
+**HUGO:** mira la calle:  
+**TODOS:** la marea no se va a retirar.  
 
 **HUGO:**
 Diez años esperando en el destierro,  
@@ -1029,20 +1107,18 @@ y el frío ya no nos puede quebrar.
 ¡Preparen sus sirenas y alarmas,  
 que el arte acaba de desembarcar!  
 
-**TODOS:**
 **MEGAN:** Ya no me escondo tras vuestro cristal...  
 **LAURA:** ...rompemos el silencio en la ciudad.  
-¡Un solo paso más y caerá su pedestal!  
+**LAS DOS:** ¡Un solo paso más y caerá su pedestal!  
 
 **TODOS:**
 ¡Aquí están los que no queríais ver!  
 ¡Los que no tienen precio ni papel!  
-Si no queríais música en el muelle...  
-¡la tendréis en su puerta otra VEZ!  
-¡Pisar el suelo, marcar el compás!  
+**LAURA:** Si no queríais música en el muelle...  
+**HUGO:** ¡la tendréis en su puerta otra VEZ!  
+**VARIOS:** ¡Pisar el suelo, marcar el compás!  
 ¡De aquí no nos mueve nadie jamás!  
 
-**HUGO:**
 **HUGO:** ¿Dónde están los contratos que firmaron?  
 **LAURA:** ¡Se los lleva el viento de la estación!  
 **HUGO:** ¿Dónde está el tribunal que me echó fuera?  
@@ -1050,18 +1126,18 @@ Si no queríais música en el muelle...
 **HUGO:** Ya no hay miedo a la lluvia ni a la sombra...  
 **LAURA:** ¡Hoy toda la avenida es nuestro son!  
 
-**TODOS:**
-**MEGAN:** cierren las puertas de la planta real...  
-**HUGO:** ¡Que el terremoto empieza en el portal!  
-**HUGO:** ¡Que empieza en el portal!  
+**HUGO:** cierren las puertas de la planta real...  
+¡Que el terremoto empieza en el portal!  
+**LAURA:** ¡Que empieza en el portal!  
 
 **TODOS:**
 ¡Aquí están los que no queríais ver!  
 ¡Los que no tienen precio ni papel!  
-Si no queríais música en el muelle...  
-¡la tendréis en su puerta otra VEZ!  
-¡Pisar el suelo, marcar el compás!  
-¡De aquí no nos mueve nadie jamás!  
+**LAURA:** Si no queríais música en el muelle...  
+**HUGO:** ¡la tendréis en su puerta otra VEZ!  
+**TODOS:** ¡Pisar el suelo, marcar el compás!  
+**LAURA:** ¡De aquí no nos mueve...  
+**TODOS:** ...nadie jamás!  
 
 **HUGO:**
 Mirad arriba... piso sesenta.  
@@ -1077,10 +1153,11 @@ La CIUDAD entera está escuchando.
 **TODOS:**
 ¡Aquí están los que no queríais ver!  
 ¡Los que no tienen precio ni papel!  
-Si no queríais música en el muelle...  
-¡la tendréis en su puerta otra VEZ!  
+**LAURA:** Si no queríais música en el muelle...  
+**HUGO Y TODOS:** ¡la tendréis en su puerta otra VEZ!  
 ¡Pisar el suelo, marcar el compás!  
-¡De aquí no nos mueve nadie jamás!  
+**LAURA:** ¡De aquí no nos mueve...  
+**TODOS:** ...nadie jamás!  
 
 ¡Aquí están los que no queríais ver!  
 ¡Los que no tienen precio ni papel!  
@@ -1123,11 +1200,11 @@ te he dado mi firma, mi sangre y mi fe.
 Si cruzas la línea te vas a enterar:  
 ¡ni un solo centavo te voy a dejar!  
 
-**MEGAN:**
 **MEGAN:** Tu dinero está muerto en la frialdad...  
 **DONALD:** ¡Mi dinero es la ley en esta CIUDAD!  
 **MEGAN:** ...y el mundo te mira sin un antifaz.  
 
+**MEGAN Y TODOS:**
 ¡Se rompe el cristal, se quiebra tu voz!  
 ¡El frío no manda donde arde el dolor!  
 Tu algoritmo perfecto acaba de caer,  
@@ -1160,13 +1237,21 @@ No soy tu heredera, no soy tu clon:
 **MEGAN:**
 ¡EL CASTIGO ES QUE EL MUNDO TE VA A VER CAER!  
 
+**MEGAN Y TODOS:**
 ¡Se rompe el cristal, se quiebra tu voz!  
 ¡El frío no manda donde arde el dolor!  
 Tu algoritmo perfecto acaba de caer,  
 ¡no queda trinchera que puedas vender!  
+
+¡Se rompe el cristal, se quiebra tu voz!  
+¡El frío no manda donde arde el dolor!  
+Tu algoritmo perfecto acaba de caer,  
+¡no queda trinchera que puedas vender!  
+
 Mira a la calle... empieza a temblar,  
 la marea ha subido a tu propio altar.  
 
+**MEGAN:**
 ¡Se rompe el cristal, se quiebra tu voz!  
 ¡La marea ha subido a tu propio altar!  
 
@@ -1209,6 +1294,7 @@ y corren como ratas hacia el ascensor.
 ¡Yo os saqué del barro!  
 ¡Yo os hice millonarios!  
 
+**DONALD Y CORO:**
 ¿Quién manda ahora en el piso sesenta?  
 El silencio me come la piel.  
 Todo este imperio, todo este imperio...  
@@ -1223,10 +1309,12 @@ y ni un solo perro que me sea fiel.
 El silencio me come la piel.  
 Todo este imperio, todo este imperio...  
 y ni un solo perro que me sea fiel.  
+
 ¿Quién manda ahora? ¿Quién tiene el control?  
 Si apagas la máquina...  
 se apaga mi voz.  
 
+**DONALD:**
 ¡Era una mocosa! ¡Una niña de coro!  
 ¡Y ese muerto de hambre con su cable pelado!  
 ¿Cómo han saltado el algoritmo?  
@@ -1240,6 +1328,21 @@ Escucho el temblor en las paredes.
 El cristal está vibrando.  
 No es un fallo del sistema...  
 es que la ciudad entera se ha puesto a cantar.  
+
+**DONALD Y CORO:**
+¿Quién manda ahora en el piso sesenta?  
+El silencio me come la piel.  
+Todo este imperio, todo este imperio...  
+y ni un solo perro que me sea fiel.  
+
+¿Quién manda ahora en el piso sesenta?  
+El silencio me come la piel.  
+Todo este imperio, todo este imperio...  
+y ni un solo perro que me sea fiel.  
+
+¿Quién manda ahora en el piso sesenta?  
+¿Quién tiene el control?  
+Si apagas la maquina...se apaga mi voz.  
 
 Tanto dinero...  
 tanto cristal...  
@@ -1294,7 +1397,7 @@ Que miren abajo: la vida empezó,
 y en esta escalera...  
 ganamos las dos.  
 
-**LAURA Y MEGAN:**
+**LAURA Y MEGAN:** *(Gospel con palmas)*  
 ¡Somos el fuego y la sal!  
 Dos corazones cruzando la niebla.  
 Nadie nos puede apagar,  
@@ -1305,6 +1408,7 @@ Si estamos juntas, mi amor...
 si estamos juntas...  
 
 Fuego y sal...  
+Tú y yo.  
 Tú y yo.
 
 ---
@@ -1333,8 +1437,10 @@ hoy rompimos la red!
 **MEGAN:**
 La muralla de cristal se vino abajo...  
 
-**LAURA:**
+**HUGO:**
 ¡Y en el barro  
+
+**LAURA:**
 floreció el amor!  
 
 **LAURA Y MEGAN:**
@@ -1375,8 +1481,8 @@ Gritando hacia el sol...
 
 **HUGO:** ¡Nuestra voz es el trueno!  
 **MEGAN:** ¡Nuestra luz en la niebla!  
-**LAURA:** ¡El tambor en el pecho!  
-**DONALD:** ¡Y un pueblo que despierta!  
+**HUGO:** ¡El tambor en el pecho!  
+**LAURA:** ¡Y un pueblo que despierta!  
 
 **TODOS:**
 ¡¿ES QUE NO NOS OÍS?!  
@@ -1389,13 +1495,14 @@ Gritando hacia el sol...
 
 ¡¿Es que no nos oís?!...  
 ¡YA NOS HABÉIS OÍDO!  
+¡YA NOS HABÉIS OÍDO!  
 
-¡¿ES QUE NO NOS OÍS?! oh oh oh  
+¡¿ES QUE NO NOS OÍS?!  
 ¡¿ES QUE NO NOS OÍS?! oh oh oh  
 La música vive, la música estalla,  
 el latido del hombre derriba la muralla.  
 ¡¿ES QUE NO NOS OÍS?! oh oh oh  
-Gritando hacia el sol...  
+Gritando hacia el sol... oh oh oh  
 ¡Aquí no manda el código, aquí manda el amor!  
 
 ¡¿ES QUE NO NOS OÍS?! oh oh oh  
@@ -1406,8 +1513,8 @@ el latido del hombre derriba la muralla.
 Gritando hacia el sol...  
 ¡Aquí no manda el código, aquí manda el amor!  
 
-¡¿Es que no nos oís?!...  
-¡YA NOS HABÉIS OÍDO!
+**HUGO:** ¡¿Es que no nos oís?!...  
+**MEGAN:** ¡YA NOS HABÉIS OÍDO!
 
 ---
 

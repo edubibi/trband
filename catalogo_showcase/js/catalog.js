@@ -1,5 +1,17 @@
 const musicCatalog = [
   {
+    "genre": "Jazz",
+    "wav": null,
+    "mood": "Premium",
+    "regDate": "2026/05/29",
+    "folders": [],
+    "registered": true,
+    "mp3": "assets/audio_unificado/a donde bass.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3408172743",
+    "title": "¿a donde bass?"
+  },
+  {
     "genre": "Worldbeat Ambiental / Meditativo",
     "wav": null,
     "mood": "Zen / Coda Final",
@@ -184,6 +196,20 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "T3410913003",
     "title": "bass stand yeah"
+  },
+  {
+    "genre": "Rock Progresivo / Art-Rock",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Before the Silence Falls.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461236006",
+    "title": "Before the Silence Falls"
   },
   {
     "genre": "Jazz",
@@ -546,6 +572,20 @@ const musicCatalog = [
     "title": "dragon lands"
   },
   {
+    "genre": "Instrumental Jazz-Funk Fusion (12/8)",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Drawn Game.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461805352",
+    "title": "Drawn Game"
+  },
+  {
     "genre": "Worldbeat / Jazz-Rock",
     "wav": null,
     "mood": "Atmospheric / Poetic",
@@ -606,6 +646,20 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "",
     "title": "el lugar que no se apaga"
+  },
+  {
+    "genre": "Funk-Rock Progresivo en 5/4",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Electric Horizon.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461803505",
+    "title": "Electric Horizon"
   },
   {
     "genre": "Alternativo",
@@ -729,6 +783,20 @@ const musicCatalog = [
     "title": "follow you follow me"
   },
   {
+    "genre": "Rock Progresivo clásico",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Glad.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461235730",
+    "title": "Glad"
+  },
+  {
     "genre": "Jazz",
     "wav": null,
     "mood": "Premium",
@@ -763,6 +831,20 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "T3440008475",
     "title": "he perdido los papeles"
+  },
+  {
+    "genre": "Rock Progresivo Sinfónico Náutico",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Heave Away.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461235876",
+    "title": "Heave Away"
   },
   {
     "genre": "Jazz",
@@ -1362,6 +1444,20 @@ const musicCatalog = [
     "title": "rompe la distancia"
   },
   {
+    "genre": "Himno Progresivo Ecológico (7/8, 5/4)",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Roots of the Ancient Sea.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461804031",
+    "title": "Roots of the Ancient Sea"
+  },
+  {
     "genre": "Jazz",
     "wav": null,
     "mood": "Premium",
@@ -1434,6 +1530,20 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "",
     "title": "seventy years"
+  },
+  {
+    "genre": "Fusión Flamenca / Voz Femenina + Coros",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Shadows and Salt.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461803469",
+    "title": "Shadows and Salt"
   },
   {
     "genre": "Alternativo",
@@ -1520,6 +1630,20 @@ const musicCatalog = [
     "title": "sigo caminando"
   },
   {
+    "genre": "Jazz-Rock Progresivo / Fusión modal",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Silent Meridian.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461235934",
+    "title": "Silent Meridian"
+  },
+  {
     "genre": "Jazz",
     "wav": null,
     "mood": "Premium",
@@ -1530,6 +1654,20 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "T3375033453",
     "title": "soft corners"
+  },
+  {
+    "genre": "Jazz-Rock Progresivo (Español)",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Soy mejor.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461805545",
+    "title": "Soy mejor"
   },
   {
     "genre": "Ambient Chillout / Coda Meditativa",
@@ -1544,6 +1682,20 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "T3450499971",
     "title": "Spanish Misty Guzheng"
+  },
+  {
+    "genre": "Funk-Rock Progresivo Melódico",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/Straight Through the Wire.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461804757",
+    "title": "Straight Through the Wire"
   },
   {
     "genre": "Jazz",
@@ -1642,6 +1794,34 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "",
     "title": "te sigo en el silencio"
+  },
+  {
+    "genre": "Art-Rock melódico y angular",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/The Crystalline Labyrinth.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461235809",
+    "title": "The Crystalline Labyrinth"
+  },
+  {
+    "genre": "Suite Progresiva King Crimson / Camel",
+    "wav": null,
+    "mood": "Progressive / Art-Rock",
+    "regDate": "2026/12/02",
+    "folders": [
+      "THE_GEOMETRY_OF_SILENCE"
+    ],
+    "registered": true,
+    "mp3": "assets/audio_unificado/The Geometry of Silence.mp3",
+    "authors": "Eduardo Ramírez",
+    "iswc": "T3461805910",
+    "title": "The Geometry of Silence"
   },
   {
     "genre": "Alternativo",
@@ -2022,17 +2202,5 @@ const musicCatalog = [
     "authors": "Eduardo Ramírez",
     "iswc": "T3436450481",
     "title": "youth starship"
-  },
-  {
-    "genre": "Jazz",
-    "wav": null,
-    "mood": "Premium",
-    "regDate": "2026/05/29",
-    "folders": [],
-    "registered": true,
-    "mp3": "assets/audio_unificado/a donde bass.mp3",
-    "authors": "Eduardo Ramírez",
-    "iswc": "T3408172743",
-    "title": "¿a donde bass?"
   }
 ];
