@@ -378,9 +378,9 @@
 
         .grid-catalogo {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 25px;
-        max-width: 1550px;
+        max-width: 1250px;
         margin: 50px auto 0 auto;
     }
 
@@ -920,8 +920,8 @@
                     <div class="disco-year">2026 · World Jazz-Rock Fusion (14 Tracks)</div>
                     <div class="btn-disco-row">
                         <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(2)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="openPurchaseModal('Atlas of Sound', '2026 · World Jazz-Rock Fusion (14 Tracks)')">💿 Comprar Digital · 9€</button>
                     </div>
-                    <div style="margin-top:10px; font-size:0.68rem; color:#888; letter-spacing:1px; text-transform:uppercase;">Edición de Escucha · Khem Aura Records</div>
                 </div>
 
                 <!-- DISCO 4: SLOW DAYS AHEAD -->
@@ -931,8 +931,8 @@
                     <div class="disco-year">2026 · Chill Out &amp; Smooth Jazz (12 Tracks)</div>
                     <div class="btn-disco-row">
                         <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(3)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="openPurchaseModal('Slow Days Ahead', '2026 · Chill Out & Smooth Jazz (12 Tracks)')">💿 Comprar Digital · 9€</button>
                     </div>
-                    <div style="margin-top:10px; font-size:0.68rem; color:#888; letter-spacing:1px; text-transform:uppercase;">Edición de Escucha · Khem Aura Records</div>
                 </div>
 
                 <!-- DISCO 5: ONE THOUSAND OF COLOR NOTES -->
@@ -1107,7 +1107,7 @@
                 id: 2,
                 titulo: "Atlas of Sound",
                 cover: "assets/img/portada_atlas_of_sound.jpg",
-                tag: "2026 · World Jazz-Rock Fusion · Edición de Escucha · Khem Aura Records",
+                tag: "2026 · World Jazz-Rock Fusion",
                 tracks: [
                     { name: "Peru Ethno Dream", url: "assets/audio/atlas_of_sound/01_Peru_Ethno_Dream.mp3" },
                     { name: "The Cave Bacan", url: "assets/audio/atlas_of_sound/02_The_Cave_Bacan.mp3" },
@@ -1129,7 +1129,7 @@
                 id: 3,
                 titulo: "Slow Days Ahead",
                 cover: "assets/img/portada_slow_days_ahead.jpg?v=2",
-                tag: "2026 · Chill Out & Smooth Jazz · Edición de Escucha · Khem Aura Records",
+                tag: "2026 · Chill Out & Smooth Jazz",
                 tracks: [
                     { name: "He Has One More Day", url: "assets/audio/slow_days_ahead/01_He_Has_One_More_Day.mp3" },
                     { name: "One Day Night", url: "assets/audio/slow_days_ahead/02_One_Day_Night.mp3" },
