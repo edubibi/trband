@@ -770,45 +770,78 @@
             <div class="main-sub">Reproductor Maestro TRBandMusic</div>
 
                         <!-- FILA HORIZONTAL DE PORTADAS EN MINIATURA (TABS DE ÁLBUMES REALES) -->
-            <div class="tabs-albumes">
-                
+            
+            <div class="album-tabs" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:28px;">
+
                 <div class="tab-album-btn active" id="tab-album-0" onclick="cargarAlbum(0)">
-                    <img src="assets/portada_jazz.png" alt="Color Notes">
+                    <img src="assets/img/portada_geometry_of_silence.jpg" alt="The Geometry of Silence">
                     <div class="tab-info">
-                        <div class="tab-name">One Thousand...</div>
-                        <div class="tab-tag">Instrumental</div>
+                        <div class="tab-name">Geometry of Silence</div>
+                        <div class="tab-tag">Progressive Rock · 01/01/2027</div>
                     </div>
                 </div>
 
                 <div class="tab-album-btn" id="tab-album-1" onclick="cargarAlbum(1)">
-                    <img src="assets/img/fuga/portada-fuga-2026-3000.jpg" alt="FUGA">
+                    <img src="assets/img/portada_querencia.jpg" alt="Querencia">
                     <div class="tab-info">
-                        <div class="tab-name">FUGA</div>
-                        <div class="tab-tag">2026 Versions</div>
+                        <div class="tab-name">Querencia</div>
+                        <div class="tab-tag">Pop-Rock / Soul &amp; Bossa-Jazz</div>
                     </div>
                 </div>
 
                 <div class="tab-album-btn" id="tab-album-2" onclick="cargarAlbum(2)">
-                    <img src="assets/portada_cut the roll and jazzrock.png" alt="Cut the Roll">
+                    <img src="assets/img/portada_atlas_of_sound.jpg" alt="Atlas of Sound">
                     <div class="tab-info">
-                        <div class="tab-name">Cut the Roll</div>
-                        <div class="tab-tag">15 Canciones</div>
+                        <div class="tab-name">Atlas of Sound</div>
+                        <div class="tab-tag">World Jazz-Rock Fusion</div>
                     </div>
                 </div>
 
                 <div class="tab-album-btn" id="tab-album-3" onclick="cargarAlbum(3)">
-                    <img src="assets/cover_trband_songs.jpg" alt="Selección de Autor">
+                    <img src="assets/img/portada_slow_days_ahead.jpg" alt="Slow Days Ahead">
                     <div class="tab-info">
-                        <div class="tab-name">Selección de Autor</div>
-                        <div class="tab-tag">Vocales & Exclusivos</div>
+                        <div class="tab-name">Slow Days Ahead</div>
+                        <div class="tab-tag">Chill Out · Smooth Jazz</div>
                     </div>
                 </div>
 
                 <div class="tab-album-btn" id="tab-album-4" onclick="cargarAlbum(4)">
+                    <img src="assets/portada_jazz.png" alt="One Thousand of Color Notes">
+                    <div class="tab-info">
+                        <div class="tab-name">One Thousand of Color Notes</div>
+                        <div class="tab-tag">Instrumental Fusion</div>
+                    </div>
+                </div>
+
+                <div class="tab-album-btn" id="tab-album-5" onclick="cargarAlbum(5)">
+                    <img src="assets/img/fuga/portada-fuga-2026-3000.jpg" alt="FUGA">
+                    <div class="tab-info">
+                        <div class="tab-name">FUGA (2026)</div>
+                        <div class="tab-tag">In Memoriam</div>
+                    </div>
+                </div>
+
+                <div class="tab-album-btn" id="tab-album-6" onclick="cargarAlbum(6)">
+                    <img src="assets/portada_cut the roll and jazzrock.png" alt="Cut the Roll & JazzRock">
+                    <div class="tab-info">
+                        <div class="tab-name">Cut the Roll & JazzRock</div>
+                        <div class="tab-tag">Jazz-Rock Experience</div>
+                    </div>
+                </div>
+
+                <div class="tab-album-btn" id="tab-album-7" onclick="cargarAlbum(7)">
+                    <img src="assets/cover_trband_songs.jpg" alt="Selección de Autor">
+                    <div class="tab-info">
+                        <div class="tab-name">Selección de Autor</div>
+                        <div class="tab-tag">Vocales &amp; Exclusivos</div>
+                    </div>
+                </div>
+
+                <div class="tab-album-btn" id="tab-album-8" onclick="cargarAlbum(8)">
                     <img src="assets/img/portada_a_journey_of_a_thousand_miles.jpg" alt="千里之行 · TAO">
                     <div class="tab-info">
                         <div class="tab-name">千里之行 · TAO</div>
-                        <div class="tab-tag">14 Canciones</div>
+                        <div class="tab-tag">Worldbeat Tao</div>
                     </div>
                 </div>
 
@@ -819,9 +852,9 @@
                 
                 <!-- LADO IZQUIERDO: CARÁTULA Y CONTROLES -->
                 <div class="player-left">
-                    <img src="assets/portada_jazz.png" id="masterCover" class="player-album-art" alt="Portada Álbum">
+                    <img src="assets/img/portada_geometry_of_silence.jpg" id="masterCover" class="player-album-art" alt="Portada álbum">
                     <div class="player-track-name" id="masterTrackName">Selecciona una canción</div>
-                    <div class="player-album-name" id="masterAlbumName">One Thousand of Color Notes</div>
+                    <div class="player-album-name" id="masterAlbumName">The Geometry of Silence</div>
 
                     <div class="audio-controls-box">
                         <audio id="masterAudio" controls></audio>
@@ -857,59 +890,103 @@
             <div class="main-sub">Ediciones Digitales & Colección</div>
 
                         <div class="grid-catalogo">
-                
-                <!-- DISCO 1: ONE THOUSAND OF COLOR NOTES -->
+
+                <!-- DISCO 1: THE GEOMETRY OF SILENCE -->
                 <div class="disco-card">
-                    <img src="assets/portada_jazz.png" class="disco-cover" alt="Color Notes">
-                    <h3 class="disco-titulo">One Thousand of Color Notes</h3>
-                    <div class="disco-year">2026 • Instrumental Fusion (15 Tracks)</div>
+                    <img src="assets/img/portada_geometry_of_silence.jpg" class="disco-cover" alt="The Geometry of Silence">
+                    <h3 class="disco-titulo">The Geometry of Silence</h3>
+                    <div class="disco-year">01/01/2027 • Progressive Rock (12 Tracks) • Cat: KAR-2026-001 • EAN: 4071624385268</div>
                     <div class="btn-disco-row">
-                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(0)">🎵 Cargar en Reproductor</button>
-                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">🛒 Comprar Digital · 9€</button>
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(0)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="openPurchaseModal('The Geometry of Silence', '01/01/2027 • Progressive Rock • KAR-2026-001')">💿 Comprar Digital · 9€</button>
                     </div>
                 </div>
 
-                <!-- DISCO 2: FUGA (2026 VERSIONS) -->
+                <!-- DISCO 2: QUERENCIA -->
+                <div class="disco-card">
+                    <img src="assets/img/portada_querencia.jpg" class="disco-cover" alt="Querencia">
+                    <h3 class="disco-titulo">Querencia</h3>
+                    <div class="disco-year">24/12/2026 • Pop-Rock / Soul &amp; Bossa-Jazz (8 Tracks) • Cat: KAR-2026-002 • EAN: 4071624404242</div>
+                    <div class="btn-disco-row">
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(1)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="openPurchaseModal('Querencia', '24/12/2026 • Pop-Rock / Soul &amp; Bossa-Jazz • KAR-2026-002')">💿 Comprar Digital · 9€</button>
+                    </div>
+                </div>
+
+                <!-- DISCO 3: ATLAS OF SOUND -->
+                <div class="disco-card">
+                    <img src="assets/img/portada_atlas_of_sound.jpg" class="disco-cover" alt="Atlas of Sound">
+                    <h3 class="disco-titulo">Atlas of Sound</h3>
+                    <div class="disco-year">2026 · World Jazz-Rock Fusion (14 Tracks)</div>
+                    <div class="btn-disco-row">
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(2)">▶ Cargar en Reproductor</button>
+                    </div>
+                    <div style="margin-top:10px; font-size:0.68rem; color:#888; letter-spacing:1px; text-transform:uppercase;">Edición de Escucha · Khem Aura Records</div>
+                </div>
+
+                <!-- DISCO 4: SLOW DAYS AHEAD -->
+                <div class="disco-card">
+                    <img src="assets/img/portada_slow_days_ahead.jpg" class="disco-cover" alt="Slow Days Ahead">
+                    <h3 class="disco-titulo">Slow Days Ahead</h3>
+                    <div class="disco-year">2026 · Chill Out &amp; Smooth Jazz (12 Tracks)</div>
+                    <div class="btn-disco-row">
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(3)">▶ Cargar en Reproductor</button>
+                    </div>
+                    <div style="margin-top:10px; font-size:0.68rem; color:#888; letter-spacing:1px; text-transform:uppercase;">Edición de Escucha · Khem Aura Records</div>
+                </div>
+
+                <!-- DISCO 5: ONE THOUSAND OF COLOR NOTES -->
+                <div class="disco-card">
+                    <img src="assets/portada_jazz.png" class="disco-cover" alt="One Thousand of Color Notes">
+                    <h3 class="disco-titulo">One Thousand of Color Notes</h3>
+                    <div class="disco-year">2026 · Instrumental Fusion (15 Tracks)</div>
+                    <div class="btn-disco-row">
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(4)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">💿 Comprar Digital · 9€</button>
+                    </div>
+                </div>
+
+                <!-- DISCO 6: FUGA (2026 VERSIONS) -->
                 <div class="disco-card">
                     <img src="assets/img/fuga/portada-fuga-2026-3000.jpg" class="disco-cover" alt="FUGA">
                     <h3 class="disco-titulo">FUGA (2026 Versions)</h3>
-                    <div class="disco-year">2026 • In Memoriam Pepe y Lola (10 Tracks)</div>
+                    <div class="disco-year">2026 · In Memoriam Pepe y Lola (10 Tracks)</div>
                     <div class="btn-disco-row">
-                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(1)">🎵 Cargar en Reproductor</button>
-                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">🛒 Comprar Digital · 9€</button>
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(5)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">💿 Comprar Digital · 9€</button>
                     </div>
                 </div>
 
-                <!-- DISCO 3: CUT THE ROLL & JAZZROCK (15 CANCIONES) -->
+                <!-- DISCO 7: CUT THE ROLL & JAZZROCK -->
                 <div class="disco-card">
-                    <img src="assets/portada_cut the roll and jazzrock.png" class="disco-cover" alt="Cut the Roll">
-                    <h3 class="disco-titulo">Cut the Roll & JazzRock</h3>
-                    <div class="disco-year">2025 • Jazz-Rock Experience (15 Tracks)</div>
+                    <img src="assets/portada_cut the roll and jazzrock.png" class="disco-cover" alt="Cut the Roll & JazzRock">
+                    <h3 class="disco-titulo">Cut the Roll &amp; JazzRock</h3>
+                    <div class="disco-year">2025 · Jazz-Rock Experience (15 Tracks)</div>
                     <div class="btn-disco-row">
-                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(2)">🎵 Cargar en Reproductor</button>
-                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">🛒 Comprar Digital · 9€</button>
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(6)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">💿 Comprar Digital · 9€</button>
                     </div>
                 </div>
 
-                <!-- DISCO 4: SELECCIÓN DE AUTOR -->
+                <!-- DISCO 8: SELECCIÓN DE AUTOR -->
                 <div class="disco-card">
                     <img src="assets/cover_trband_songs.jpg" class="disco-cover" alt="Selección de Autor">
                     <h3 class="disco-titulo">Selección de Autor</h3>
-                    <div class="disco-year">2026 • Vocales & Exclusivos (8 Tracks)</div>
+                    <div class="disco-year">2026 · Vocales &amp; Exclusivos (8 Tracks)</div>
                     <div class="btn-disco-row">
-                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(3)">🎵 Cargar en Reproductor</button>
-                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">🛒 Comprar Digital · 9€</button>
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(7)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">💿 Comprar Digital · 9€</button>
                     </div>
                 </div>
 
-                <!-- DISCO 5: 千里之行 · A JOURNEY OF A THOUSAND MILES (TAO) -->
+                <!-- DISCO 9: 千里之行 · A JOURNEY OF A THOUSAND MILES (TAO) -->
                 <div class="disco-card">
                     <img src="assets/img/portada_a_journey_of_a_thousand_miles.jpg" class="disco-cover" alt="千里之行 · A Journey of a Thousand Miles (TAO)">
                     <h3 class="disco-titulo">千里之行 · A Journey of a Thousand Miles</h3>
-                    <div class="disco-year">11/2026 • Jazz-Rock / Worldbeat Tao (14 Tracks)</div>
+                    <div class="disco-year">11/2026 · Jazz-Rock / Worldbeat Tao (14 Tracks)</div>
                     <div class="btn-disco-row">
-                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(4)">🎵 Cargar en Reproductor</button>
-                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">🛒 Comprar Digital · 9€</button>
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(8)">▶ Cargar en Reproductor</button>
+                        <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">💿 Comprar Digital · 9€</button>
                     </div>
                 </div>
 
@@ -988,9 +1065,88 @@
     <!-- ================================================================= -->
     <script>
         // 1. DATOS DE LOS 4 ÁLBUMES DE LA BAND CON MÁXIMA RESOLUCIÓN E IDENTIDAD 1:1
+                // 1. DATOS DE LOS 9 ÁLBUMES (orden: 4 nuevos + 5 existentes)
         const baseAlbumes = [
             {
                 id: 0,
+                titulo: "The Geometry of Silence",
+                cover: "assets/img/portada_geometry_of_silence.jpg",
+                tag: "01/01/2027 · Progressive Rock · KAR-2026-001 · EAN: 4071624385268",
+                tracks: [
+                    { name: "Before the Silence Falls", url: "assets/audio/geometry_of_silence/Before the Silence Falls ok.mp3" },
+                    { name: "Drawn Game", url: "assets/audio/geometry_of_silence/Drawn Game ok.mp3" },
+                    { name: "Electric Horizon", url: "assets/audio/geometry_of_silence/Electric Horizon.mp3" },
+                    { name: "Glad", url: "assets/audio/geometry_of_silence/Glad ok.mp3" },
+                    { name: "Heave Away", url: "assets/audio/geometry_of_silence/Heave away ok.mp3" },
+                    { name: "Roots of the Ancient Sea", url: "assets/audio/geometry_of_silence/Roots of the Ancient Sea.mp3" },
+                    { name: "Shadows and Salt", url: "assets/audio/geometry_of_silence/Shadows and Salt.mp3" },
+                    { name: "Silent Meridian", url: "assets/audio/geometry_of_silence/Silent Meridian ok.mp3" },
+                    { name: "Soy Mejor", url: "assets/audio/geometry_of_silence/Soy mejor ok.mp3" },
+                    { name: "Straight Through the Wire", url: "assets/audio/geometry_of_silence/STRAIGHT THROUGH THE WIRE ok.mp3" },
+                    { name: "The Crystalline Labyrinth", url: "assets/audio/geometry_of_silence/The Crystalline Labyrinth ok.mp3" },
+                    { name: "The Geometry of Silence", url: "assets/audio/geometry_of_silence/The Geometry of Silence ok.mp3" }
+                ]
+            },
+            {
+                id: 1,
+                titulo: "Querencia",
+                cover: "assets/img/portada_querencia.jpg",
+                tag: "24/12/2026 · Pop-Rock / Soul & Bossa-Jazz · KAR-2026-002 · EAN: 4071624404242",
+                tracks: [
+                    { name: "Quédate en mi mar", url: "assets/audio/querencia/01_Quedate_en_mi_mar.mp3" },
+                    { name: "Volviste sin avisar", url: "assets/audio/querencia/02_Volviste_sin_avisar.mp3" },
+                    { name: "Con el alma pura", url: "assets/audio/querencia/03_Con_el_alma_pura.mp3" },
+                    { name: "Camino ligero", url: "assets/audio/querencia/04_Camino_ligero.mp3" },
+                    { name: "Arde siempre", url: "assets/audio/querencia/05_Arde_siempre.mp3" },
+                    { name: "A salvo del tiempo", url: "assets/audio/querencia/06_A_salvo_del_tiempo.mp3" },
+                    { name: "A media luz contigo", url: "assets/audio/querencia/07_A_media_luz_contigo.mp3" },
+                    { name: "Cambio en Navidad", url: "assets/audio/querencia/08_Cambio_en_Navidad.mp3" }
+                ]
+            },
+            {
+                id: 2,
+                titulo: "Atlas of Sound",
+                cover: "assets/img/portada_atlas_of_sound.jpg",
+                tag: "2026 · World Jazz-Rock Fusion · Edición de Escucha · Khem Aura Records",
+                tracks: [
+                    { name: "Peru Ethno Dream", url: "assets/audio/atlas_of_sound/01_Peru_Ethno_Dream.mp3" },
+                    { name: "The Cave Bacan", url: "assets/audio/atlas_of_sound/02_The_Cave_Bacan.mp3" },
+                    { name: "Salam Morning", url: "assets/audio/atlas_of_sound/03_Salam_Morning.mp3" },
+                    { name: "Sabanah", url: "assets/audio/atlas_of_sound/04_Sabanah.mp3" },
+                    { name: "Armenian Yarkhushta Midnight", url: "assets/audio/atlas_of_sound/05_Armenian_Yarkhushta_Midnight.mp3" },
+                    { name: "Duduk Time", url: "assets/audio/atlas_of_sound/06_Duduk_Time.mp3" },
+                    { name: "The Stone of Kelpies", url: "assets/audio/atlas_of_sound/07_The_Stone_of_Kelpies.mp3" },
+                    { name: "Irish Coffee", url: "assets/audio/atlas_of_sound/08_Irish_Coffee.mp3" },
+                    { name: "Fiordo Galego", url: "assets/audio/atlas_of_sound/09_Fiordo_Galego.mp3" },
+                    { name: "Queimada Ice", url: "assets/audio/atlas_of_sound/10_Queimada_Ice.mp3" },
+                    { name: "Una Ciudad Sagrada Para Brahma", url: "assets/audio/atlas_of_sound/11_Una_Ciudad_Sagrada_Para_Brahma.mp3" },
+                    { name: "Ganges Water", url: "assets/audio/atlas_of_sound/12_Ganges_Water.mp3" },
+                    { name: "On the Way Down Mount Fuji", url: "assets/audio/atlas_of_sound/13_On_the_Way_Down_Mount_Fuji.mp3" },
+                    { name: "Haito Second Version Fuji", url: "assets/audio/atlas_of_sound/14_Haito_Second_Version_Fuji.mp3" }
+                ]
+            },
+            {
+                id: 3,
+                titulo: "Slow Days Ahead",
+                cover: "assets/img/portada_slow_days_ahead.jpg",
+                tag: "2026 · Chill Out & Smooth Jazz · Edición de Escucha · Khem Aura Records",
+                tracks: [
+                    { name: "He Has One More Day", url: "assets/audio/slow_days_ahead/01_He_Has_One_More_Day.mp3" },
+                    { name: "One Day Night", url: "assets/audio/slow_days_ahead/02_One_Day_Night.mp3" },
+                    { name: "Second Day Morning", url: "assets/audio/slow_days_ahead/03_Second_Day_Morning.mp3" },
+                    { name: "The Week Isn't Over Yet", url: "assets/audio/slow_days_ahead/04_The_Week_Isnt_Over_Yet.mp3" },
+                    { name: "Blue Monday", url: "assets/audio/slow_days_ahead/05_Blue_Monday.mp3" },
+                    { name: "First Day Morning", url: "assets/audio/slow_days_ahead/06_First_Day_Morning.mp3" },
+                    { name: "Lazy Sunday", url: "assets/audio/slow_days_ahead/07_Lazy_Sunday.mp3" },
+                    { name: "Monday Dinner", url: "assets/audio/slow_days_ahead/08_Monday_Dinner.mp3" },
+                    { name: "No More Weekend", url: "assets/audio/slow_days_ahead/09_No_More_Weekend.mp3" },
+                    { name: "Saturday Evening", url: "assets/audio/slow_days_ahead/10_Saturday_Evening.mp3" },
+                    { name: "The Month Is Over", url: "assets/audio/slow_days_ahead/11_The_Month_Is_Over.mp3" },
+                    { name: "White Friday", url: "assets/audio/slow_days_ahead/12_White_Friday.mp3" }
+                ]
+            },
+            {
+                id: 4,
                 titulo: "One Thousand of Color Notes",
                 cover: "assets/portada_jazz.png",
                 tag: "Instrumental Fusion",
@@ -1013,7 +1169,7 @@
                 ]
             },
             {
-                id: 1,
+                id: 5,
                 titulo: "FUGA (2026 Versions)",
                 cover: "assets/img/fuga/portada-fuga-2026-3000.jpg",
                 tag: "In Memoriam Pepe & Lola",
@@ -1031,7 +1187,7 @@
                 ]
             },
             {
-                id: 2,
+                id: 6,
                 titulo: "Cut the Roll & JazzRock",
                 cover: "assets/portada_cut the roll and jazzrock.png",
                 tag: "Jazz-Rock Experience",
@@ -1054,7 +1210,7 @@
                 ]
             },
             {
-                id: 3,
+                id: 7,
                 titulo: "Selección de Autor",
                 cover: "assets/cover_trband_songs.jpg",
                 tag: "Vocales & Exclusivos",
@@ -1069,31 +1225,69 @@
                     { name: "Duck, Frog and Me (Jazz Fusion)", url: "assets/audio/seleccion_autor/01_Duck_Frog_and_me.mp3" }
                 ]
             },
-{
-                id: 4,
+            {
+                id: 8,
                 titulo: "千里之行 · A Journey of a Thousand Miles (TAO)",
                 cover: "assets/img/portada_a_journey_of_a_thousand_miles.jpg",
                 tag: "11/2026 · Jazz-Rock / Worldbeat Tao",
                 tracks: [
-                    { name: "01. Dreams and Other Things (梦境与余事)", url: "assets/audio_tao/Dreams and other things (instrumental).mp3" },
-                    { name: "02. Keep a Place for You (为你留一席地)", url: "assets/audio_tao/Keep a Place for You.mp3" },
+                    { name: "01. Dreams and Other Things (白日梦)", url: "assets/audio_tao/Dreams and other things (instrumental).mp3" },
+                    { name: "02. Keep a Place for You (为你留个位置)", url: "assets/audio_tao/Keep a Place for You.mp3" },
                     { name: "03. Oriental Pagoda (东方宝塔)", url: "assets/audio_tao/Oriental pagoda (instrumental).mp3" },
                     { name: "04. Hold the Measure (把握分寸)", url: "assets/audio_tao/Hold the Measure.mp3" },
-                    { name: "05. Paper Lantern River (纸灯之河)", url: "assets/audio_tao/Paper Lantern River.mp3" },
-                    { name: "06. In the Warmth of the Yangtze (长江的温存)", url: "assets/audio_tao/In the warmth of the Yangtze River (instrumental).mp3" },
+                    { name: "05. Paper Lantern River (纸灯笼河)", url: "assets/audio_tao/Paper Lantern River.mp3" },
+                    { name: "06. In the Warmth of the Yangtze (长江的温暖)", url: "assets/audio_tao/In the warmth of the Yangtze River (instrumental).mp3" },
                     { name: "07. I Remain (我依然在)", url: "assets/audio_tao/I Remain.mp3" },
                     { name: "08. Angular A Minor (棱角A小调)", url: "assets/audio_tao/Angular A Minor.mp3" },
-                    { name: "09. Spanish Misty Guzheng (西班牙迷雾古筝)", url: "assets/audio_tao/Spanish Misty Guzheng (instrumental chillout).mp3" },
+                    { name: "09. Spanish Misty Guzheng (西班牙薄雾古筝)", url: "assets/audio_tao/Spanish Misty Guzheng (instrumental chillout).mp3" },
                     { name: "10. Li Ann, My Sunshine (丽安，我的阳光)", url: "assets/audio_tao/Li Ann, my sunshine.mp3" },
-                    { name: "11. Pause Before the Rain (雨前伫足)", url: "assets/audio_tao/Pause Before the Rain.mp3" },
-                    { name: "12. Where the Pieces Fell (碎片散落之处)", url: "assets/audio_tao/Where the Pieces Fell.mp3" },
-                    { name: "13. The Turning of the Tide (潮汐回转)", url: "assets/audio_tao/The Turning of the Tide .mp3" },
-                    { name: "14. A Single Spanish Step (一步西风)", url: "assets/audio_tao/A Single Spanish Step (instrumental).mp3" }
+                    { name: "11. Pause Before the Rain (雨前停顿)", url: "assets/audio_tao/Pause Before the Rain.mp3" },
+                    { name: "12. Where the Pieces Fell (碎片落下的地方)", url: "assets/audio_tao/Where the Pieces Fell.mp3" },
+                    { name: "13. The Turning of the Tide (潮汐转向)", url: "assets/audio_tao/The Turning of the Tide .mp3" },
+                    { name: "14. A Single Spanish Step (西班牙舞步)", url: "assets/audio_tao/A Single Spanish Step (instrumental).mp3" }
                 ]
             }
         ];
 
-        let albumActualIdx = 0;
+        // --- MODAL DE COMPRA DIGITAL (Bizum / Tarjeta / PayPal) ---
+        function openPurchaseModal(albumTitle, albumSubtitle) {
+            var modal = document.getElementById('purchaseModal');
+            document.getElementById('modalItemTitle').textContent = albumTitle;
+            document.getElementById('modalItemSubtitle').textContent = (albumSubtitle ? albumSubtitle + ' · ' : '') + 'Edición Digital Oficial · Audio Hi-Res Masterizado';
+            document.getElementById('modalItemPrice').textContent = 'Precio: 9,00 €';
+            document.getElementById('modalBizumPriceBadge').textContent = '9,00 €';
+            document.getElementById('modalPaypalBtn').href = 'https://www.paypal.com/paypalme/TheResearchBand/9EUR';
+            document.getElementById('modalPaypalText').textContent = 'Saldo PayPal o tarjeta vinculada (9,00 €)';
+            var waMsg = 'Hola, he hecho un Bizum de 9€ para el álbum "' + albumTitle + '" (The Research Band). Mi email para la descarga es: ';
+            var mailSub = 'Bizum Álbum ' + albumTitle + ' (9 EUR)';
+            var mailBody = 'Hola, he hecho un Bizum de 9€ para el álbum "' + albumTitle + '". Mi email para recibir el enlace es: ';
+            document.getElementById('modalWhatsappBtn').href = 'https://wa.me/34678708729?text=' + encodeURIComponent(waMsg);
+            document.getElementById('modalEmailBtn').href = 'mailto:trbandmusic@gmail.com?subject=' + encodeURIComponent(mailSub) + '&body=' + encodeURIComponent(mailBody);
+            modal.style.display = 'flex';
+        }
+        function closePurchaseModal() {
+            var modal = document.getElementById('purchaseModal');
+            if (modal) modal.style.display = 'none';
+        }
+        function copyBizumPhone(btn) {
+            navigator.clipboard.writeText('678708729').then(function() {
+                var old = btn.textContent;
+                btn.textContent = '✓ ¡Copiado!';
+                btn.style.background = '#22c55e';
+                btn.style.color = '#fff';
+                setTimeout(function() {
+                    btn.textContent = old;
+                    btn.style.background = '#00b4a7';
+                    btn.style.color = '#000';
+                }, 2000);
+            });
+        }
+        window.addEventListener('click', function(e) {
+            var modal = document.getElementById('purchaseModal');
+            if (e.target === modal) closePurchaseModal();
+        });
+
+let albumActualIdx = 0;
         let trackActualIdx = 0;
 
         const masterAudio = document.getElementById('masterAudio');
@@ -1236,5 +1430,64 @@
             }
         }
     </script>
+
+    <!-- MODAL DE COMPRA DISCO DIGITAL -->
+    <div id="purchaseModal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 99999; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+        <div style="background: #121212; border: 2px solid #D4AF37; border-radius: 20px; width: 100%; max-width: 520px; padding: 25px 28px; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 40px rgba(212, 175, 55, 0.15); box-sizing: border-box; max-height: 92vh; overflow-y: auto;">
+            <button onclick="closePurchaseModal()" style="position: absolute; top: 15px; right: 18px; background: transparent; border: none; color: #94a3b8; font-size: 1.6rem; cursor: pointer; line-height: 1;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">&times;</button>
+            <div style="display: flex; gap: 18px; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.25); padding-bottom: 18px; margin-bottom: 18px;">
+                <div style="width: 75px; height: 75px; border-radius: 10px; border: 1.5px solid #D4AF37; background:#1a1a1a; display:flex; align-items:center; justify-content:center; color:#D4AF37; font-size:1.8rem; flex:0 0 auto;">💿</div>
+                <div>
+                    <h3 id="modalItemTitle" style="color: #D4AF37; font-family: 'Playfair Display', serif; font-size: 1.35rem; margin: 0 0 4px 0;">Álbum</h3>
+                    <p id="modalItemSubtitle" style="color: #cbd5e1; font-size: 0.80rem; margin: 0 0 6px 0;">Edición Digital Oficial · Audio Hi-Res Masterizado</p>
+                    <div id="modalItemPrice" style="display: inline-block; background: rgba(212, 175, 55, 0.2); border: 1px solid #D4AF37; color: #D4AF37; font-weight: 800; font-size: 0.90rem; padding: 2px 10px; border-radius: 6px;">Precio: 9,00 €</div>
+                </div>
+            </div>
+            <div style="color: #e2e8f0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Elige tu método de pago preferido:</div>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
+                <div style="background: rgba(0, 180, 167, 0.08); border: 2px solid #00b4a7; padding: 14px 18px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,180,167,0.15);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="background: #00b4a7; color: #000; font-weight: 900; font-size: 0.82rem; padding: 2px 8px; border-radius: 6px;">BIZUM</span>
+                            <span style="font-weight: 700; font-size: 0.95rem; color: #fff;">Pago Rápido (España)</span>
+                        </div>
+                        <span id="modalBizumPriceBadge" style="color: #00b4a7; font-weight: 900; font-size: 1rem;">9,00 €</span>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(0, 180, 167, 0.3); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                        <div>
+                            <div style="font-size: 0.70rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Número para Bizum:</div>
+                            <div style="font-size: 1.25rem; font-weight: 800; color: #00e5d4; letter-spacing: 1px;">678 70 87 29</div>
+                        </div>
+                        <button onclick="copyBizumPhone(this)" style="background: #00b4a7; color: #000; border: none; font-weight: 800; font-size: 0.75rem; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit;">📋 Copiar</button>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a id="modalWhatsappBtn" href="https://wa.me/34678708729" target="_blank" style="flex: 1; min-width: 140px; background: #25D366; color: #000; font-weight: 800; font-size: 0.76rem; padding: 8px 12px; border-radius: 8px; text-decoration: none; text-align: center;">💬 Confirmar por WhatsApp</a>
+                        <a id="modalEmailBtn" href="mailto:trbandmusic@gmail.com" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-weight: 700; font-size: 0.76rem; padding: 8px 12px; border-radius: 8px; text-decoration: none; text-align: center;">📧 Confirmar por Email</a>
+                    </div>
+                </div>
+                <a href="https://trbandmusic.bandcamp.com" target="_blank" style="display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); padding: 12px 16px; border-radius: 12px; text-decoration: none; color: #fff;" onmouseover="this.style.borderColor='#D4AF37'; this.style.background='rgba(212,175,55,0.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.05)'">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 1.3rem;">💳</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.90rem; color: #fff;">Tarjeta de Crédito / Débito</div>
+                            <div style="font-size: 0.72rem; color: #94a3b8;">Visa, Mastercard, Amex (vía Bandcamp)</div>
+                        </div>
+                    </div>
+                    <span style="color: #D4AF37; font-weight: 800; font-size: 0.82rem;">Pagar →</span>
+                </a>
+                <a id="modalPaypalBtn" href="https://www.paypal.com/paypalme/TheResearchBand/9EUR" target="_blank" style="display: flex; align-items: center; justify-content: space-between; background: rgba(0, 112, 186, 0.15); border: 1px solid #0070ba; padding: 12px 16px; border-radius: 12px; text-decoration: none; color: #fff;" onmouseover="this.style.borderColor='#00c0ff'; this.style.background='rgba(0,112,186,0.25)'" onmouseout="this.style.borderColor='#0070ba'; this.style.background='rgba(0,112,186,0.15)'">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 1.3rem;">🅿️</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.90rem; color: #fff;">PayPal</div>
+                            <div id="modalPaypalText" style="font-size: 0.72rem; color: #94a3b8;">Saldo PayPal o tarjeta vinculada (9,00 €)</div>
+                        </div>
+                    </div>
+                    <span style="color: #00c0ff; font-weight: 800; font-size: 0.82rem;">Pagar →</span>
+                </a>
+            </div>
+            <div style="font-size: 0.70rem; color: #64748b; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">🔒 Compra 100% segura directa con el artista · The Research Band · 2026</div>
+        </div>
+    </div>
 </body>
 </html>
