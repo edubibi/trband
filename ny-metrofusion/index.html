@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang=\"es\">
+<head>
+<meta charset=\"UTF-8\">
+<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+<meta name=\"robots\" content=\"noindex, nofollow\">
+<title>NY METROFUSION - The Research Band</title>
+<style>
+  :root{--bg:#120d0a;--panel:#1e1511;--line:#4a2f20;--accent:#ff8a3d;--accent2:#ffbf7a;--text:#f6eee8;--muted:#c7a995;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--text);
+    background:radial-gradient(900px 500px at 10% -10%, rgba(255,138,61,.18), transparent 60%),
+    linear-gradient(180deg,#1a120e,#0d0907); display:flex; justify-content:center; padding:20px;}
+  .card{width:min(860px,100%); background:rgba(30,21,17,.96); border:1px solid rgba(255,138,61,.25);
+    border-radius:20px; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.55);}
+  .top{display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center;}
+  .cover{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; border:1px solid rgba(255,138,61,.35);
+    box-shadow:0 10px 30px rgba(0,0,0,.5); background:#140d0a;}
+  .kicker{color:var(--accent2); font-size:12px; letter-spacing:3px; text-transform:uppercase;}
+  h1{font-size:34px; line-height:1.1; margin:8px 0 10px; color:#fff4ea;}
+  .artist{font-size:18px; color:#ffd9b8; margin-bottom:6px;}
+  .meta{font-size:13px; color:var(--muted); letter-spacing:1px;}
+  .player{margin-top:20px; padding:16px; background:rgba(0,0,0,.22); border:1px solid rgba(255,138,61,.16); border-radius:14px;}
+  .now{font-size:13px; color:var(--muted); margin-bottom:8px;}
+  .now strong{color:#fff3ea; font-size:18px; display:block; margin-top:4px; font-weight:600;}
+  .bar{width:100%; margin:14px 0 8px;}
+  input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:8px; cursor:pointer;
+    background:linear-gradient(90deg,var(--accent) 0%,var(--accent2) var(--p,0%),#3a281d var(--p,0%),#3a281d 100%); outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:18px;height:18px;border-radius:50%;background:#fff2e6;border:3px solid var(--accent);}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff2e6;border:3px solid var(--accent);}
+  .times{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .controls{display:flex; gap:14px; justify-content:center; align-items:center; margin-top:14px;}
+  button{font-family:inherit; cursor:pointer; border:1px solid rgba(255,138,61,.35); color:#ffdcbf;
+    background:linear-gradient(180deg,#3a261a,#261811); border-radius:14px; transition:.18s;}
+  button:hover{transform:translateY(-1px); border-color:var(--accent);}
+  .small{width:62px;height:54px;font-size:22px;}
+  .play{width:96px;height:72px;font-size:32px;background:linear-gradient(180deg,#ff9a55,#e06a1f);color:#1a0d05;border-color:#ffbf86;}
+  .list{margin-top:22px; border-top:1px solid rgba(255,138,61,.18); padding-top:14px;}
+  .list h2{font-size:13px; letter-spacing:3px; color:var(--accent2); text-transform:uppercase; margin:0 0 10px 4px; font-weight:600;}
+  .track{display:grid; grid-template-columns:44px 1fr 58px; gap:10px; align-items:center; padding:12px 10px;
+    border-radius:10px; cursor:pointer; border:1px solid transparent;}
+  .track:hover{background:rgba(255,138,61,.07);}
+  .track.active{background:rgba(255,138,61,.13); border-color:rgba(255,138,61,.28);}
+  .n{color:#b08f78; text-align:center; font-variant-numeric:tabular-nums;}
+  .track.active .n{color:var(--accent);}
+  .t{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .d{color:#b08f78; text-align:right; font-size:13px; font-variant-numeric:tabular-nums;}
+  .foot{margin-top:16px; text-align:center; color:#a98974; font-size:12px; letter-spacing:1px;}
+  @media (max-width:720px){
+    .top{grid-template-columns:1fr; gap:16px;}
+    .cover{max-width:360px; margin:0 auto;}
+    h1{font-size:28px;}
+    .card{padding:16px;}
+  }
+</style>
+</head>
+<body>
+  <div class=\"card\">
+    <div class=\"top\">
+      <img class=\"cover\" src=\"portada.jpg\" alt=\"Portada NY Metrofusion\">
+      <div>
+        <div class=\"kicker\">The Research Band</div>
+        <h1>NY METROFUSION</h1>
+        <div class=\"artist\">The Research Band</div>
+        <div class=\"meta\">Álbum privado · 15 pistas · 72:24 · Khem Aura Records</div>
+        <div class=\"player\">
+          <div class=\"now\">Sonando ahora<strong id=\"nowTitle\">Toca Play para escuchar</strong></div>
+          <div class=\"bar\"><input type=\"range\" id=\"seek\" min=\"0\" max=\"1000\" value=\"0\" aria-label=\"Progreso\"></div>
+          <div class=\"times\"><span id=\"cur\">0:00</span><span id=\"dur\">0:00</span></div>
+          <div class=\"controls\">
+            <button class=\"small\" id=\"prev\" aria-label=\"Anterior\" title=\"Anterior\">&#9664;&#9664;</button>
+            <button class=\"play\" id=\"play\" aria-label=\"Reproducir\" title=\"Reproducir / Pausa\">&#9654;</button>
+            <button class=\"small\" id=\"next\" aria-label=\"Siguiente\" title=\"Siguiente\">&#9654;&#9654;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class=\"list\">
+      <h2>Temas</h2>
+      <div id=\"list\"></div>
+    </div>
+    <div class=\"foot\">NY METROFUSION · The Research Band · Reproducción continua</div>
+  </div>
+  <audio id=\"audio\" preload=\"metadata\"></audio>
+<script>
+const tracks = [{"num": 1, "title": "Fractal Horizons", "src": "audio/01.mp3", "dur": "5:15"}, {"num": 2, "title": "NY Metrofusion", "src": "audio/02.mp3", "dur": "4:56"}, {"num": 3, "title": "City of Promises with You", "src": "audio/03.mp3", "dur": "5:18"}, {"num": 4, "title": "Morning Light on Madison", "src": "audio/04.mp3", "dur": "5:00"}, {"num": 5, "title": "Blue Geometry", "src": "audio/05.mp3", "dur": "4:37"}, {"num": 6, "title": "Hide Park Bridge", "src": "audio/06.mp3", "dur": "4:38"}, {"num": 7, "title": "Cardboard Crown", "src": "audio/07.mp3", "dur": "5:13"}, {"num": 8, "title": "Amber Reflections", "src": "audio/08.mp3", "dur": "5:19"}, {"num": 9, "title": "Footsteps out of Symmetry", "src": "audio/09.mp3", "dur": "4:42"}, {"num": 10, "title": "Shifting Grace", "src": "audio/10.mp3", "dur": "4:44"}, {"num": 11, "title": "Don't Let Me Freeze", "src": "audio/11.mp3", "dur": "4:25"}, {"num": 12, "title": "Mango on My Seat", "src": "audio/12.mp3", "dur": "4:32"}, {"num": 13, "title": "Paper Plane", "src": "audio/13.mp3", "dur": "4:44"}, {"num": 14, "title": "Plastic Goldfish", "src": "audio/14.mp3", "dur": "4:46"}, {"num": 15, "title": "You Are Our True Believer", "src": "audio/15.mp3", "dur": "4:15"}];
+let i = 0, playing = false;
+const audio = document.getElementById('audio');
+const list = document.getElementById('list');
+const playBtn = document.getElementById('play');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const seek = document.getElementById('seek');
+const cur = document.getElementById('cur');
+const dur = document.getElementById('dur');
+const nowTitle = document.getElementById('nowTitle');
+function fmt(s){ if(!isFinite(s)||s<0) return '0:00'; const m=Math.floor(s/60), ss=Math.floor(s%60); return m+':'+String(ss).padStart(2,'0'); }
+function render(){ list.innerHTML=''; tracks.forEach((t,idx)=>{ const d=document.createElement('div'); d.className='track'+(idx===i?' active':''); d.innerHTML='<div class=\"n\">'+String(t.num).padStart(2,'0')+'</div><div class=\"t\">'+t.title+'</div><div class=\"d\">'+t.dur+'</div>'; d.onclick=()=>load(idx,true); list.appendChild(d); }); }
+function load(idx,autoplay){ i=(idx+tracks.length)%tracks.length; audio.src=tracks[i].src; nowTitle.textContent=String(tracks[i].num).padStart(2,'0')+' · '+tracks[i].title; render(); seek.value=0; seek.style.setProperty('--p','0%'); cur.textContent='0:00'; dur.textContent=tracks[i].dur; if(autoplay) play(); }
+function play(){ audio.play().catch(()=>{}); playing=true; playBtn.innerHTML='&#10074;&#10074;'; playBtn.title='Pausa'; playBtn.setAttribute('aria-label','Pausa'); }
+function pause(){ audio.pause(); playing=false; playBtn.innerHTML='&#9654;'; playBtn.title='Reproducir'; playBtn.setAttribute('aria-label','Reproducir'); }
+playBtn.onclick=()=>{ if(!audio.src) load(i,true); else (playing?pause():play()); };
+nextBtn.onclick=()=>load(i+1,true);
+prevBtn.onclick=()=>{ if(audio.currentTime>3) audio.currentTime=0; else load(i-1,true); };
+audio.ontimeupdate=()=>{ if(audio.duration){ const v=(audio.currentTime/audio.duration)*1000; seek.value=v; seek.style.setProperty('--p',(v/10)+'%'); cur.textContent=fmt(audio.currentTime); dur.textContent=fmt(audio.duration);} };
+audio.onloadedmetadata=()=>{ dur.textContent=fmt(audio.duration); };
+audio.onended=()=>{ if(i < tracks.length-1) load(i+1,true); else load(0,true); }; // reproducción continua
+seek.oninput=()=>{ if(audio.duration){ audio.currentTime=(seek.value/1000)*audio.duration; seek.style.setProperty('--p',(seek.value/10)+'%'); } };
+render(); load(0,false);
+</script>
+</body>
+</html>
