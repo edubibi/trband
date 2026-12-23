@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS OF SOUND · The Research Band (Eduardo Ramírez de Cartagena)</title>
+  <style>
+    :root {
+      --bg: #090a10;
+      --card-bg: rgba(22, 24, 38, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --gold: #f5b041;
+      --gold-glow: rgba(245, 176, 65, 0.35);
+      --cyan: #00d2d3;
+      --text: #f0f3f8;
+      --text-muted: #8c96a8;
+      --accent: #ff4757;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(245, 176, 65, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 210, 211, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, #090a10 0%, #050608 100%);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 10, 16, 0.85);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 15px var(--gold-glow);
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      letter-spacing: 0.8px;
+    }
+
+    .btn-dedication {
+      background: linear-gradient(135deg, rgba(245, 176, 65, 0.2), rgba(245, 176, 65, 0.05));
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 12px rgba(245, 176, 65, 0.15);
+    }
+
+    .btn-dedication:hover {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 0 20px var(--gold-glow);
+      transform: translateY(-2px);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      flex: 1;
+      max-width: 1350px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 1050px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PLAYER COLUMN (LEFT) */
+    .player-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 100px;
+    }
+
+    .artwork-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7), 0 0 40px rgba(245, 176, 65, 0.12);
+      border: 1px solid rgba(255,255,255,0.1);
+      background: #000;
+    }
+
+    .artwork-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .artwork-img.playing {
+      animation: subtlePulse 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes subtlePulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.03); }
+    }
+
+    /* CONMUTADOR TOCADISCOS / PORTADA */
+    .view-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .view-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-tab.active {
+      background: linear-gradient(135deg, rgba(245, 176, 65, 0.22), rgba(0, 210, 211, 0.18));
+      color: var(--gold);
+      border: 1px solid rgba(245, 176, 65, 0.35);
+    }
+
+    /* TOCADISCOS VIRTUAL COMPACTO (100% CSS/SVG OFFLINE) */
+    .turntable-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      background: linear-gradient(145deg, #161b24, #0a0c12);
+      border: 1px solid rgba(245, 176, 65, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.7);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .turntable-wrap.hidden-view,
+    .artwork-wrap.hidden-view {
+      display: none;
+    }
+
+    .platter-base {
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2a303c 0%, #15181f 70%, #0d0f14 100%);
+      box-shadow: 0 0 0 4px #1e2430, 0 0 0 8px #101318, 0 15px 35px rgba(0, 0, 0, 0.85);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(-6%);
+    }
+
+    .vinyl-record {
+      width: 93%;
+      height: 93%;
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+      background: radial-gradient(circle, #1c202a 0%, #0e1016 55%, #161922 85%, #090b10 100%);
+      box-shadow: 0 0 18px rgba(0, 210, 211, 0.12), 0 10px 25px rgba(0, 0, 0, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .vinyl-record.spinning {
+      animation: spinVinyl 1.818s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(from 45deg,
+        rgba(255,255,255,0) 0deg, rgba(245,176,65,0.22) 45deg,
+        rgba(255,255,255,0) 90deg, rgba(0,210,211,0.18) 180deg,
+        rgba(255,255,255,0.22) 225deg, rgba(255,255,255,0) 270deg,
+        rgba(255,255,255,0.12) 360deg);
+      mix-blend-mode: screen;
+      z-index: 3;
+    }
+
+    .vinyl-grooves {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-radial-gradient(
+        circle at center,
+        transparent 0px,
+        transparent 4px,
+        rgba(255, 255, 255, 0.08) 5px,
+        transparent 6px
+      );
+      z-index: 2;
+    }
+
+    .center-label {
+      width: 38%;
+      height: 38%;
+      border-radius: 50%;
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+      background: #1e2430;
+      border: 2px solid rgba(245, 176, 65, 0.65);
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .center-label-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8) contrast(1.1);
+    }
+
+    .center-label-tag {
+      position: relative;
+      z-index: 6;
+      font-size: 0.52rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fde68a;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      margin-top: 28px;
+    }
+
+    .center-spindle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e2e8f0 0%, #64748b 70%, #1e293b 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      border: 1px solid #cbd5e1;
+    }
+
+    .tonearm-assembly {
+      position: absolute;
+      top: 4%;
+      right: 3%;
+      width: 36%;
+      height: 92%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .tonearm-pivot {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #475569 0%, #1e293b 70%, #0f172a 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+      border: 2px solid #64748b;
+    }
+
+    .tonearm-counterweight {
+      position: absolute;
+      top: -9px;
+      left: 9px;
+      width: 22px;
+      height: 16px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #334155, #64748b, #1e293b);
+      border: 1px solid #94a3b8;
+    }
+
+    .tonearm-rest {
+      position: absolute;
+      top: 96px;
+      right: 24px;
+      width: 12px;
+      height: 16px;
+      background: #334155;
+      border-radius: 3px;
+      border: 1px solid #64748b;
+    }
+
+    .tonearm-rod-wrapper {
+      position: absolute;
+      top: 33px;
+      right: 35px;
+      transform-origin: 0 0;
+      transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .tonearm-rod-svg {
+      width: 120px;
+      height: 265px;
+      overflow: visible;
+      filter: drop-shadow(3px 8px 10px rgba(0, 0, 0, 0.65));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .tonearm-rod-wrapper.cue-lifted .tonearm-rod-svg {
+      transform: translateY(-7px) scale(1.03);
+      filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.5));
+    }
+
+    .turntable-rpm-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: rgba(0, 210, 211, 0.75);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .track-meta {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .diptych-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(0, 210, 211, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 210, 211, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .current-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .current-artist {
+      font-size: 0.95rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .track-desc {
+      background: rgba(0,0,0,0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #b0bac9;
+      margin-bottom: 22px;
+      border-left: 3px solid var(--gold);
+      text-align: left;
+    }
+
+    /* TIMELINE */
+    .timeline-wrap {
+      margin-bottom: 20px;
+    }
+
+    .time-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .time-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      border-radius: 10px;
+      position: relative;
+      transition: width 0.1s linear;
+    }
+
+    .time-bar-fill::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: -4px;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--gold);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .time-bar-bg:hover .time-bar-fill::after {
+      opacity: 1;
+    }
+
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-family: monospace;
+    }
+
+    /* CONTROLS */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    .ctrl-btn:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .ctrl-btn.active {
+      color: var(--cyan);
+    }
+
+    .btn-play {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #d48b1d);
+      color: #090a10;
+      box-shadow: 0 6px 20px var(--gold-glow);
+    }
+
+    .btn-play:hover {
+      transform: scale(1.08);
+      background: #ffc048;
+      color: #000;
+    }
+
+    /* VOLUME */
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 10px;
+    }
+
+    .vol-icon {
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .vol-slider {
+      width: 120px;
+      height: 4px;
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.15);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+    }
+
+    /* PLAYLIST COLUMN (RIGHT) */
+    .playlist-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(20px);
+    }
+
+    .playlist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 14px;
+    }
+
+    .playlist-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .playlist-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .track-item:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateX(4px);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .track-item.active {
+      background: linear-gradient(90deg, rgba(245, 176, 65, 0.15), rgba(0, 210, 211, 0.05));
+      border-color: var(--gold);
+      box-shadow: 0 4px 15px rgba(245, 176, 65, 0.1);
+    }
+
+    .track-idx {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 24px;
+      text-align: center;
+      font-family: monospace;
+    }
+
+    .track-item.active .track-idx {
+      color: var(--gold);
+    }
+
+    .track-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .track-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .track-item.active .track-name {
+      color: var(--gold);
+    }
+
+    .track-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .track-badge-mini {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .track-duration {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: monospace;
+      margin-left: auto;
+    }
+
+    .playing-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .track-item.active.is-playing .playing-bars {
+      display: flex;
+    }
+
+    .track-item.active.is-playing .track-idx {
+      display: none;
+    }
+
+    .bar {
+      width: 3px;
+      background: var(--gold);
+      animation: jump 0.8s infinite alternate ease-in-out;
+    }
+    .bar:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+    .bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+    .bar:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+
+    @keyframes jump {
+      0% { height: 3px; }
+      100% { height: 14px; }
+    }
+
+    /* MODAL DEDICATORIA */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #151722;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      padding: 36px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px var(--gold-glow);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-text {
+      color: #d1d8e6;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .modal-sign {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 16px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="assets/img/portada_atlas_of_sound.jpg" alt="Atlas of Sound" class="brand-logo">
+      <div>
+        <div class="brand-title">Atlas of Sound</div>
+        <div class="brand-sub">The Research Band · Eduardo Ramírez de Cartagena</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <a href="khem_aura_records.html#studio" class="btn-dedication" style="text-decoration: none;">← Khem Aura Records</a>
+      <button class="btn-dedication" onclick="toggleModal(true)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Con todo mi cariño para ti
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP -->
+  <main>
+    <!-- LEFT: CURRENT TRACK PLAYER -->
+    <section class="player-card">
+      <!-- CONMUTADOR TOCADISCOS / PORTADA -->
+      <div class="view-switcher">
+        <button class="view-tab active" id="tabTurntable" onclick="setPlayerView('turntable')">💿 Tocadiscos</button>
+        <button class="view-tab" id="tabCover" onclick="setPlayerView('cover')">🖼️ Portada</button>
+      </div>
+
+      <!-- TOCADISCOS VIRTUAL -->
+      <div class="turntable-wrap" id="turntableWrap">
+        <div class="platter-base">
+          <div class="vinyl-record" id="vinylRecord" onclick="togglePlay()" title="Clic para Reproducir / Pausar">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-sheen"></div>
+            <div class="center-label">
+              <img id="vinylLabelImg" src="assets/img/atlas/01_peru.jpg" alt="Galleta Vinilo" class="center-label-img">
+              <div class="center-label-tag">33 ⅓ RPM</div>
+            </div>
+            <div class="center-spindle"></div>
+          </div>
+        </div>
+
+        <div class="tonearm-assembly">
+          <div class="tonearm-pivot">
+            <div class="tonearm-counterweight"></div>
+          </div>
+          <div class="tonearm-rest"></div>
+          <div class="tonearm-rod-wrapper cue-lifted" id="tonearmRodWrapper" style="transform: rotate(-28deg);">
+            <svg class="tonearm-rod-svg" viewBox="0 0 180 380">
+              <defs>
+                <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="35%" stop-color="#f8fafc" />
+                  <stop offset="60%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+                <linearGradient id="headshellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+              </defs>
+              <path d="M 0,0 C -5,70 -35,140 -20,230 C -10,290 -35,320 -50,350" fill="none" stroke="url(#chromeGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <polygon points="-58,345 -38,348 -45,372 -65,368" fill="url(#headshellGrad)" stroke="#64748b" stroke-width="1.4" />
+              <rect x="-56" y="365" width="8" height="6" fill="#f5b041" rx="1" />
+              <line x1="-52" y1="371" x2="-54" y2="378" stroke="#00d2d3" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="turntable-rpm-badge">ATLAS OF SOUND · 33 ⅓ RPM</div>
+      </div>
+
+      <!-- PORTADA CUADRADA -->
+      <div class="artwork-wrap hidden-view" id="artworkWrap">
+        <img id="artwork" src="assets/img/portada_atlas_of_sound.jpg" alt="Cover" class="artwork-img">
+      </div>
+
+      <div class="track-meta">
+        <span id="badge" class="diptych-badge">Díptico 1A · Perú</span>
+        <h2 id="title" class="current-title">Peru Ethno Dream</h2>
+        <div class="current-artist">The Research Band · 2026</div>
+      </div>
+
+      <div id="desc" class="track-desc">
+        Fusión trans-pacífica: la noche andina, bajo slap, guitarra fuzz y quena en trance ritual.
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline-wrap">
+        <div class="time-bar-bg" id="progressContainer" onclick="seek(event)">
+          <div class="time-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="time-labels">
+          <span id="currentTime">0:00</span>
+          <span id="totalDuration">0:00</span>
+        </div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Aleatorio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+
+        <button class="ctrl-btn" onclick="prevTrack()" title="Anterior">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+
+        <button class="ctrl-btn btn-play" id="playBtn" onclick="togglePlay()" title="Reproducir / Pausa">
+          <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+
+        <button class="ctrl-btn" onclick="nextTrack()" title="Siguiente">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+
+        <button class="ctrl-btn" id="loopBtn" onclick="toggleLoop()" title="Repetir">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+      </div>
+
+      <!-- VOLUME -->
+      <div class="volume-wrap">
+        <div class="vol-icon" onclick="toggleMute()">
+          <svg id="volIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </div>
+        <input type="range" id="volumeSlider" class="vol-slider" min="0" max="1" step="0.01" value="0.9" oninput="setVolume(this.value)">
+      </div>
+    </section>
+
+    <!-- RIGHT: PLAYLIST -->
+    <section class="playlist-card">
+      <div class="playlist-header">
+        <h3 class="playlist-title">Las 14 Canciones del Álbum</h3>
+        <span class="playlist-count">14 Pistas · Vuelta al Mundo</span>
+      </div>
+      <div class="track-list" id="trackListContainer">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATION MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="toggleModal(false)">&times;</button>
+      <h3 class="modal-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Con todo mi cariño para ti
+      </h3>
+      <div class="modal-text">
+        <p>Este disco es un viaje musical por los cinco continentes que he compuesto y producido pensando en ti.</p>
+        <br>
+        <p>En cada tema he querido unir la magia de instrumentos sagrados de la Tierra (las flautas andinas de Perú, los cantos de Oriente Medio, el duduk milenario de Armenia, las gaitas y violines celtas, las conchas y panderos de Galicia, y los sitares sagrados de la India) con la fuerza del jazz-rock que llevo en el alma.</p>
+        <br>
+        <p>Espero que cuando lo escuches te transporte y lo disfrutes tanto como yo al crearlo.</p>
+      </div>
+      <div class="modal-sign">
+        <span>Eduardo Ramírez de Cartagena</span>
+        <span style="color:var(--gold);">The Research Band · Khem Aura Records (2026)</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    ATLAS OF SOUND · Obra Original de Eduardo Ramírez de Cartagena · Khem Aura Records &copy; 2026<br>
+    Reproductor Portátil Diseñado para Uso Autónomo en Pendrive USB (100% Offline)
+  </footer>
+
+  <!-- AUDIO ELEMENT -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script>
+    const tracks = [
+      {
+        num: 1,
+        title: "Peru Ethno Dream",
+        diptych: "Díptico 1A · Perú & Andes",
+        desc: "Fusión trans-pacífica: la noche andina, bajo slap, guitarra fuzz y quena en trance ritual.",
+        file: "assets/audio/atlas_of_sound/01_Peru_Ethno_Dream.mp3",
+        cover: "assets/img/atlas/01_peru.jpg",
+        dur: "4:24"
+      },
+      {
+        num: 2,
+        title: "The Cave Bacán",
+        diptych: "Díptico 1B · Perú & Andes",
+        desc: "El amanecer en el altiplano: viento fresco, charango cristalino, quena y vuelo panorámico.",
+        file: "assets/audio/atlas_of_sound/02_The_Cave_Bacan.mp3",
+        cover: "assets/img/atlas/02_cave.jpg",
+        dur: "3:59"
+      },
+      {
+        num: 3,
+        title: "Salam Morning",
+        diptych: "Díptico 2A · Oriente Medio",
+        desc: "La caravana en marcha a 140 BPM: virtuosismo de bajo, solos de guitarra y laúd árabe en danza.",
+        file: "assets/audio/atlas_of_sound/03_Salam_Morning.mp3",
+        cover: "assets/img/atlas/03_salam.jpg",
+        dur: "4:29"
+      },
+      {
+        num: 4,
+        title: "Sabanah",
+        diptych: "Díptico 2B · Oriente Medio",
+        desc: "Lamento Mawal y sol poniente: la voz femenina solista sagrada sobre las dunas y flauta ney.",
+        file: "assets/audio/atlas_of_sound/04_Sabanah.mp3",
+        cover: "assets/img/atlas/04_sabanah.jpg",
+        dur: "4:00"
+      },
+      {
+        num: 5,
+        title: "Armenian Yarkhushta Midnight",
+        diptych: "Díptico 3A · Armenia & Cáucaso",
+        desc: "Danza guerrera ancestral: percusión de dhol caucásico, métrica enérgica y clímax coral.",
+        file: "assets/audio/atlas_of_sound/05_Armenian_Yarkhushta_Midnight.mp3",
+        cover: "assets/img/atlas/05_armenia.jpg",
+        dur: "4:59"
+      },
+      {
+        num: 6,
+        title: "Duduk Time",
+        diptych: "Díptico 3B · Armenia & Cáucaso",
+        desc: "La alquimia sonora: el lamento milenario del duduk de albaricoquero fundido con guitarra fuzz.",
+        file: "assets/audio/atlas_of_sound/06_Duduk_Time.mp3",
+        cover: "assets/img/atlas/06_duduk.jpg",
+        dur: "4:45"
+      },
+      {
+        num: 7,
+        title: "The Stone of Kelpies",
+        diptych: "Díptico 4A · Irlanda & Celta",
+        desc: "Misterio de los lagos celtas: compás vivo de Jig & Reel, uilleann pipes, bouzouki y guzheng.",
+        file: "assets/audio/atlas_of_sound/07_The_Stone_of_Kelpies.mp3",
+        cover: "assets/img/atlas/07_kelpies.jpg",
+        dur: "4:14"
+      },
+      {
+        num: 8,
+        title: "Irish Coffee",
+        diptych: "Díptico 4B · Irlanda & Celta",
+        desc: "Fuego de taberna y calor atlántico: violín celta trepidante, Rhodes y solo ardiente de guitarra.",
+        file: "assets/audio/atlas_of_sound/08_Irish_Coffee.mp3",
+        cover: "assets/img/atlas/08_irish_coffee.jpg",
+        dur: "4:20"
+      },
+      {
+        num: 9,
+        title: "Fiordo Galego",
+        diptych: "Díptico 5A · Galicia & Atlántico",
+        desc: "La gaita gallega brillante cruzando el océano: muiñeira jazz-rock en diálogo con Erhu y Guzheng.",
+        file: "assets/audio/atlas_of_sound/09_Fiordo_Galego.mp3",
+        cover: "assets/img/atlas/09_fiordo.jpg",
+        dur: "4:14"
+      },
+      {
+        num: 10,
+        title: "Queimada Ice",
+        diptych: "Díptico 5B · Galicia & Atlántico",
+        desc: "El rito de las pandeireteiras: aturuxos, conchas y conxuro meigo sobre groove atlántico bailable.",
+        file: "assets/audio/atlas_of_sound/10_Queimada_Ice.mp3",
+        cover: "assets/img/atlas/10_queimada.jpg",
+        dur: "4:23"
+      },
+      {
+        num: 11,
+        title: "Una ciudad sagrada para Brahma",
+        diptych: "Díptico 6A · India & Raga-Rock",
+        desc: "El ardor místico del templo de Pushkar: riff de sitar con overdrive, tabla galopante y unísonos demoledores.",
+        file: "assets/audio/atlas_of_sound/11_Una_Ciudad_Sagrada_Para_Brahma.mp3",
+        cover: "assets/img/atlas/11_brahma.jpg",
+        dur: "4:44"
+      },
+      {
+        num: 12,
+        title: "Ganges Water",
+        diptych: "India & Raga-Rock",
+        desc: "El gran finale indio: corriente espiritual en 7/8 y 12/8, unísonos de infarto y cola de reverberación infinita.",
+        file: "assets/audio/atlas_of_sound/12_Ganges_Water.mp3",
+        cover: "assets/img/atlas/12_ganges.jpg",
+        dur: "4:38"
+      },
+      {
+        num: 13,
+        title: "On the way down Mount Fuji (First Version)",
+        diptych: "Japón · Shakuhachi & Jazz-Rock",
+        desc: "Descenso eléctrico desde el Monte Fuji: flauta shakuhachi, shamisen y tambores taiko fundidos con jazz-rock progresivo.",
+        file: "assets/audio/atlas_of_sound/13_On_the_Way_Down_Mount_Fuji.mp3",
+        cover: "assets/img/atlas/13_fuji.jpg",
+        dur: "3:28"
+      },
+      {
+        num: 14,
+        title: "Haito (Second Version Fuji)",
+        diptych: "Japón · Shakuhachi & Koto",
+        desc: "Segunda lectura nocturna y evocadora del mismo tema japonés, cerrando la vuelta al mundo frente al Pacífico.",
+        file: "assets/audio/atlas_of_sound/14_Haito_Second_Version_Fuji.mp3",
+        cover: "assets/img/atlas/14_haito.jpg",
+        dur: "3:35"
+      }
+    ];
+
+    let currentIndex = 0;
+    let isPlaying = false;
+    let isShuffle = false;
+    let isLoop = false;
+    let previousVolume = 0.9;
+
+    const audio = document.getElementById('audioPlayer');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const artwork = document.getElementById('artwork');
+    const titleEl = document.getElementById('title');
+    const badgeEl = document.getElementById('badge');
+    const descEl = document.getElementById('desc');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalDurationEl = document.getElementById('totalDuration');
+    const trackListContainer = document.getElementById('trackListContainer');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const loopBtn = document.getElementById('loopBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volIcon = document.getElementById('volIcon');
+    const vinylRecord = document.getElementById('vinylRecord');
+    const vinylLabelImg = document.getElementById('vinylLabelImg');
+    const tonearmRodWrapper = document.getElementById('tonearmRodWrapper');
+    const turntableWrap = document.getElementById('turntableWrap');
+    const artworkWrap = document.getElementById('artworkWrap');
+    const tabTurntable = document.getElementById('tabTurntable');
+    const tabCover = document.getElementById('tabCover');
+
+    const REST_ANGLE = -28;
+
+    function getTrackArmAngle(index) {
+      return 8 + (index * 1.6);
+    }
+
+    function setPlayerView(view) {
+      const showDeck = view === 'turntable';
+      turntableWrap.classList.toggle('hidden-view', !showDeck);
+      artworkWrap.classList.toggle('hidden-view', showDeck);
+      tabTurntable.classList.toggle('active', showDeck);
+      tabCover.classList.toggle('active', !showDeck);
+    }
+
+    // SVGs
+    const playSvg = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+    const pauseSvg = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+    const volHighSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+    const volMuteSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+
+    // INIT
+    function init() {
+      renderPlaylist();
+      loadTrack(0, false);
+      audio.volume = 0.9;
+
+      // Audio Event Listeners
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('ended', onTrackEnded);
+      audio.addEventListener('loadedmetadata', () => {
+        totalDurationEl.textContent = formatTime(audio.duration);
+      });
+
+      // Spacebar shortcut
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
+    }
+
+    // RENDER PLAYLIST
+    function renderPlaylist() {
+      trackListContainer.innerHTML = '';
+      tracks.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = `track-item ${i === currentIndex ? 'active' : ''}`;
+        item.id = `track-item-${i}`;
+        item.onclick = () => {
+          loadTrack(i, true);
+        };
+
+        item.innerHTML = `
+          <div class="track-idx">${t.num < 10 ? '0' + t.num : t.num}</div>
+          <div class="playing-bars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+          <img src="${t.cover}" alt="${t.title}" class="track-thumb">
+          <div class="track-info">
+            <div class="track-name">${t.title}</div>
+            <div class="track-sub">
+              <span class="track-badge-mini">${t.diptych}</span>
+            </div>
+          </div>
+          <div class="track-duration">${t.dur}</div>
+        `;
+        trackListContainer.appendChild(item);
+      });
+    }
+
+    // LOAD TRACK
+    function loadTrack(index, autoPlay = true) {
+      currentIndex = index;
+      const track = tracks[currentIndex];
+
+      audio.src = track.file;
+      titleEl.textContent = track.title;
+      badgeEl.textContent = track.diptych;
+      descEl.textContent = track.desc;
+      artwork.src = track.cover;
+      vinylLabelImg.src = track.cover;
+
+      updatePlaylistUI();
+
+      if (autoPlay) {
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayUI();
+        }).catch(e => {
+          console.log('Playback error:', e);
+        });
+      } else {
+        isPlaying = false;
+        tonearmRodWrapper.style.transform = `rotate(${REST_ANGLE}deg)`;
+        updatePlayUI();
+      }
+    }
+
+    // PLAY / PAUSE
+    function togglePlay() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayUI();
+        });
+      }
+      updatePlayUI();
+    }
+
+    function updatePlayUI() {
+      playIcon.innerHTML = isPlaying ? pauseSvg : playSvg;
+      if (isPlaying) {
+        artwork.classList.add('playing');
+        vinylRecord.classList.add('spinning');
+        tonearmRodWrapper.style.transform = `rotate(${getTrackArmAngle(currentIndex)}deg)`;
+        tonearmRodWrapper.classList.remove('cue-lifted');
+      } else {
+        artwork.classList.remove('playing');
+        vinylRecord.classList.remove('spinning');
+        tonearmRodWrapper.classList.add('cue-lifted');
+      }
+      updatePlaylistUI();
+    }
+
+    function updatePlaylistUI() {
+      document.querySelectorAll('.track-item').forEach((item, i) => {
+        if (i === currentIndex) {
+          item.classList.add('active');
+          if (isPlaying) {
+            item.classList.add('is-playing');
+          } else {
+            item.classList.remove('is-playing');
+          }
+        } else {
+          item.classList.remove('active', 'is-playing');
+        }
+      });
+    }
+
+    // NEXT / PREV
+    function nextTrack() {
+      if (isShuffle) {
+        let rand = Math.floor(Math.random() * tracks.length);
+        while (rand === currentIndex && tracks.length > 1) {
+          rand = Math.floor(Math.random() * tracks.length);
+        }
+        loadTrack(rand, true);
+      } else {
+        let next = (currentIndex + 1) % tracks.length;
+        loadTrack(next, true);
+      }
+    }
+
+    function prevTrack() {
+      if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+      } else {
+        let prev = (currentIndex - 1 + tracks.length) % tracks.length;
+        loadTrack(prev, true);
+      }
+    }
+
+    function onTrackEnded() {
+      if (isLoop) {
+        audio.currentTime = 0;
+        audio.play();
+      } else {
+        nextTrack();
+      }
+    }
+
+    // SHUFFLE / LOOP
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle('active', isShuffle);
+    }
+
+    function toggleLoop() {
+      isLoop = !isLoop;
+      loopBtn.classList.toggle('active', isLoop);
+    }
+
+    // TIMELINE PROGRESS & SEEK
+    function updateProgress() {
+      if (audio.duration) {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressBar.style.width = percent + '%';
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+      }
+    }
+
+    function seek(e) {
+      const container = document.getElementById('progressContainer');
+      const rect = container.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const width = rect.width;
+      const duration = audio.duration;
+      if (duration) {
+        audio.currentTime = (clickX / width) * duration;
+      }
+    }
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    // VOLUME
+    function setVolume(val) {
+      audio.volume = val;
+      if (val == 0) {
+        volIcon.innerHTML = volMuteSvg;
+      } else {
+        volIcon.innerHTML = volHighSvg;
+      }
+    }
+
+    function toggleMute() {
+      if (audio.volume > 0) {
+        previousVolume = audio.volume;
+        audio.volume = 0;
+        volumeSlider.value = 0;
+        volIcon.innerHTML = volMuteSvg;
+      } else {
+        audio.volume = previousVolume || 0.8;
+        volumeSlider.value = audio.volume;
+        volIcon.innerHTML = volHighSvg;
+      }
+    }
+
+    // MODAL
+    function toggleModal(show) {
+      const modal = document.getElementById('modalOverlay');
+      if (show) {
+        modal.classList.add('open');
+      } else {
+        modal.classList.remove('open');
+      }
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'modalOverlay') {
+        toggleModal(false);
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>

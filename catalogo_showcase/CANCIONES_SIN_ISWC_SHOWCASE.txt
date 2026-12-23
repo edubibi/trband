@@ -49,3 +49,20 @@ OBSERVACIONES:
 1. Restan 27 canciones por tramitar en SGAE Autores.
 2. 'Booking of the Kindom' ya tiene código de obra (33.931.963), a la espera de emisión de ISWC.
 ================================================================================
+
+================================================================================
+   ACTUALIZACIÓN: 16 DE DICIEMBRE DE 2026
+   Notificación SGAE 06/12/2026 · Reg. Salida 1.065.816 · Titular: Eduardo
+   Ramírez de Cartagena (IPI/CAE 31.673.400) — 100% Música y Letra
+================================================================================
+   • 21 obras del bloque ATLAS OF SOUND / worldbeat dadas de alta en
+     catalogo_showcase/js/catalog.js con su ISWC y número SGAE.
+   • 9 temas de la serie "week" (First Day Morning, The Month Is Over,
+     One Day Night, Second Day Morning, The Week Isn't Over Yet, Blue Monday,
+     He Has One More Day, No More Weekend, Monday Dinner) actualizados con
+     ISWC y marcados registered: true — antes estaban sin código.
+   • Siguen PENDIENTES de ISWC (3): Lazy Sunday (34.825.510),
+     White Friday (34.825.541), Saturday Evening (34.825.469).
+   • Los 21 MP3 se han copiado desde D:\TRBAND music (ATLAS y QUERENCIA) a
+     assets/audio_unificado/ y sus rutas quedan verificadas en el catálogo.
+================================================================================

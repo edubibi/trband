@@ -5,6 +5,10 @@
 - **Producción, Música y Letras:** Eduardo Ramírez de Cartagena de Gabriel (Socio SGAE Nº 29.751)
 - **Carpeta Oficial de Trabajo (Audios + Letras):** `C:\Users\Usuario\Desktop\AUDACITy MIX\QUERENCIA`
 - **Sello:** Khem Aura Records / TRBAND Music (2026)
+- **Número de Catálogo:** `KAR-2026-002`
+- **Código de Barras (EAN / UPC):** `4071624404242`
+- **Distribuidora Digital:** iMusician Digital (✅ Enviado el 02/12/2026)
+- **Fecha de Lanzamiento Mundial:** 24 de diciembre de 2026
 
 ---
 
@@ -28,9 +32,10 @@
 
 ---
 
-## Estado SGAE (01/12/2026)
+## Estado SGAE y Distribución (02/12/2026)
 - ✅ **Cambio en Navidad (Radio Edit, 04:03):** Registrada en SGAE (01/12/2026).
-- ⏳ **Pistas 01–05, 07 y 08:** MP3 etiquetados en `Songs MP3_QUERENCIA_SGAE` y letras limpias en `QUERENCIA_LETRAS_SGAE`, listas para subir a SGAE.
+- ✅ **Pistas 01–05, 07 y 08 (*Quédate en mi mar, Arde siempre, Camino ligero, Con el alma pura, A media luz contigo, A salvo del tiempo, Volviste sin avisar*):** Registradas en SGAE (02/12/2026) — LP completo (8 obras) blindado.
+- ✅ **iMusician Digital:** Álbum enviado el 02/12/2026 (`KAR-2026-002`, `EAN 4071624404242`, lanzamiento `24/12/2026`).
 
 ---
 *LP cerrado (37:02 totales) el 01/12/2026.*

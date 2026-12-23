@@ -113,12 +113,20 @@
         /* ---------------- ESCENARIO PUERTA / ESTUDIO ---------------- */
         .stage-container {
             position: relative;
-            width: 100vw;
+            width: 100%;
+            min-height: 100vh;
             height: 100vh;
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+
+        .stage-container.doors-open {
+            height: auto;
+            min-height: 100vh;
+            overflow: visible;
+            align-items: flex-start;
         }
 
         /* Fondo del estudio interior */
@@ -135,6 +143,7 @@
         }
 
         .studio-background.zoomed-in {
+            position: fixed;
             transform: scale(1.18);
             filter: brightness(0.65) blur(3px) contrast(1.1);
         }
@@ -326,6 +335,10 @@
         }
 
         .stage-container.doors-open .vault-content {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            overflow-y: visible;
             opacity: 1;
             transform: translateY(0);
             pointer-events: all;
@@ -391,14 +404,20 @@
             border: 1px solid rgba(212, 175, 55, 0.4);
         }
 
-        /* ---------------- GRID DE LOS 4 ÁLBUMES ---------------- */
+        /* ---------------- GRID DE LOS 9 ÁLBUMES (3x3) ---------------- */
         .albums-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            max-width: 1320px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            max-width: 1240px;
             width: 100%;
-            gap: 30px;
+            gap: 28px;
             margin-bottom: 50px;
+        }
+
+        @media (max-width: 1060px) {
+            .albums-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         .album-card {
@@ -620,13 +639,42 @@
             background: rgba(0,0,0,0.9);
         }
 
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         /* ---------------- RESPONSIVE ---------------- */
         @media (max-width: 768px) {
             .main-header {
                 padding: 10px 16px;
             }
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
             .main-nav {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(8, 6, 8, 0.97);
+                border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+                padding: 14px 20px;
+                gap: 8px;
+            }
+            .main-nav.open {
+                display: flex;
             }
             .push-text {
                 font-size: 1.35rem;
@@ -660,7 +708,8 @@
         <a href="index.html" class="logo-area">
             <img src="assets/logo_neon_trb.png" alt="TRB Neon Logo" class="header-logo">
         </a>
-        <nav class="main-nav">
+        <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Abrir menú">☰ Menú</button>
+        <nav class="main-nav" id="mainNav">
             <a href="index.html" class="nav-link">Inicio</a>
             <a href="nosotros.html" class="nav-link">Nosotros</a>
             <a href="iliada.html" class="nav-link">Mi Ilíada</a>
@@ -717,56 +766,152 @@
                 </div>
             </header>
 
-            <!-- LOS 4 DISCOS OFICIALES -->
+            <!-- LOS 9 DISCOS OFICIALES (PARRILLA 3x3) -->
             <div class="albums-grid">
 
-                <!-- 1. JAZZ 1: ONE THOUSAND OF COLOUR NOTES -->
-                <div class="album-card">
-                    <div class="album-genre">Jazz Fusion I · 2026</div>
-                    
+                <!-- 1. NY METROFUSION -->
+                <div class="album-card highlight-tao">
+                    <div class="card-ribbon">NUEVO LP</div>
+                    <div class="album-genre">Jazz Fusion · 2026</div>
+
                     <div class="cover-vinyl-container">
-                        <img src="assets/portada_jazz.png" alt="One Thousand of Colour Notes" class="cover-art">
+                        <img src="assets/img/portada_ny_metrofusion.jpeg" alt="NY Metrofusion" class="cover-art">
                         <div class="vinyl-disc">
-                            <div class="vinyl-label">JAZZ 1<br>TRBAND</div>
+                            <div class="vinyl-label">NY METRO<br>15 TRACKS</div>
                         </div>
                     </div>
 
-                    <h2 class="album-name">One Thousand of Colour Notes</h2>
+                    <h2 class="album-name">NY Metrofusion</h2>
                     <p class="album-details">
-                        Exploración jazzística contemporánea, improvisación orgánica y riqueza tímbrica instrumental.
+                        15 cortes de jazz-fusion urbano, metales eléctricos, groove sincopado y atmósfera nocturna neoyorquina.
                     </p>
 
                     <div class="album-actions">
-                        <a href="one_thousand_full_album.html" class="btn-action gold-main">
-                            <span>🎧</span> Reproductor LP
+                        <a href="tocadiscos_ny_metrofusion.html" class="btn-action gold-main">
+                            <span>💿</span> Tocadiscos Virtual LP
                         </a>
                     </div>
                 </div>
 
-                <!-- 2. JAZZ 2: CUT THE ROLL & JAZZROCK -->
+                <!-- 2. SLOW DAYS AHEAD -->
                 <div class="album-card">
-                    <div class="album-genre">Jazz-Rock II · 2026</div>
+                    <div class="album-genre">Chill Out · Smooth Jazz · 2026</div>
 
                     <div class="cover-vinyl-container">
-                        <img src="assets/portada_cut the roll and jazzrock.png" alt="Cut the Roll & JazzRock" class="cover-art">
+                        <img src="assets/img/portada_slow_days_ahead.jpg" alt="Slow Days Ahead" class="cover-art">
                         <div class="vinyl-disc">
-                            <div class="vinyl-label">JAZZ 2<br>TRBAND</div>
+                            <div class="vinyl-label">SLOW DAYS<br>12 TRACKS</div>
                         </div>
                     </div>
 
-                    <h2 class="album-name">Cut the Roll & JazzRock</h2>
+                    <h2 class="album-name">Slow Days Ahead</h2>
                     <p class="album-details">
-                        Pulsión rítmica sincopada, funk cinemático y virtuosismo eléctrico de alta precisión analógica.
+                        12 piezas instrumentales de calma, tiempo suspendido, armonías cálidas y elegancia nocturna.
                     </p>
 
                     <div class="album-actions">
-                        <a href="jazzrock_full_album.html" class="btn-action gold-main">
-                            <span>🎧</span> Reproductor LP
+                        <a href="tocadiscos_slow_days_ahead.html" class="btn-action gold-main">
+                            <span>💿</span> Tocadiscos Virtual LP
                         </a>
                     </div>
                 </div>
 
-                <!-- 3. FUGA 2026 -->
+                <!-- 3. ATLAS OF SOUND -->
+                <div class="album-card">
+                    <div class="album-genre">Worldbeat · Jazz Fusion · 2026</div>
+
+                    <div class="cover-vinyl-container">
+                        <img src="assets/img/portada_atlas_of_sound.jpg" alt="Atlas of Sound" class="cover-art">
+                        <div class="vinyl-disc">
+                            <div class="vinyl-label">ATLAS<br>14 TRACKS</div>
+                        </div>
+                    </div>
+
+                    <h2 class="album-name">Atlas of Sound</h2>
+                    <p class="album-details">
+                        14 viajes instrumentales por los cinco continentes uniendo instrumentos ancestrales y jazz-rock progresivo.
+                    </p>
+
+                    <div class="album-actions">
+                        <a href="tocadiscos_atlas_of_sound.html" class="btn-action gold-main">
+                            <span>💿</span> Tocadiscos Virtual LP
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. QUERENCIA -->
+                <div class="album-card">
+                    <div class="album-genre">Soul · Bossa-Jazz · Español · 2026</div>
+
+                    <div class="cover-vinyl-container">
+                        <img src="assets/img/portada_querencia.jpg" alt="Querencia" class="cover-art">
+                        <div class="vinyl-disc">
+                            <div class="vinyl-label">QUERENCIA<br>8 TRACKS</div>
+                        </div>
+                    </div>
+
+                    <h2 class="album-name">Querencia</h2>
+                    <p class="album-details">
+                        8 canciones cantadas en español donde conviven la calidez del soul, la bossa-jazz, el jazz-funk y el rock progresivo.
+                    </p>
+
+                    <div class="album-actions">
+                        <a href="tocadiscos_querencia.html" class="btn-action gold-main">
+                            <span>💿</span> Tocadiscos Virtual LP
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. THE GEOMETRY OF SILENCE -->
+                <div class="album-card">
+                    <div class="album-genre">Progressive Rock · Art Rock · 2026</div>
+
+                    <div class="cover-vinyl-container">
+                        <img src="assets/img/portada_geometry_of_silence.jpg" alt="The Geometry of Silence" class="cover-art">
+                        <div class="vinyl-disc">
+                            <div class="vinyl-label">GEOMETRY<br>12 TRACKS</div>
+                        </div>
+                    </div>
+
+                    <h2 class="album-name">The Geometry of Silence</h2>
+                    <p class="album-details">
+                        12 composiciones de rock progresivo sinfónico, paisajes atmosféricos y arquitectura instrumental de precisión.
+                    </p>
+
+                    <div class="album-actions">
+                        <a href="tocadiscos_geometry_of_silence.html" class="btn-action gold-main">
+                            <span>💿</span> Tocadiscos Virtual LP
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. 千里之行 始于足下 (TAO) -->
+                <div class="album-card">
+                    <div class="album-genre">New Journey · 2026</div>
+
+                    <div class="cover-vinyl-container">
+                        <img src="assets/img/portada_a_journey_of_a_thousand_miles.jpg" alt="千里之行 始于足下 - Tao" class="cover-art">
+                        <div class="vinyl-disc">
+                            <div class="vinyl-label">TAO LP<br>14 TRACKS</div>
+                        </div>
+                    </div>
+
+                    <h2 class="album-name">千里之行 始于足下</h2>
+                    <p class="album-details">
+                        <strong>A Journey of a Thousand Miles.</strong> 14 cortes oficiales (8 cantados y 6 instrumentales). Formación: TRBAND + Mei-Ling Zhou (Erhu, Guzheng &amp; Flauta Dizi).
+                    </p>
+
+                    <div class="album-actions">
+                        <a href="tocadiscos_virtual_tao.html" class="btn-action gold-main">
+                            <span>💿</span> Tocadiscos Virtual LP
+                        </a>
+                        <a href="ebook_tao_8caras.html" class="btn-action outline-gold">
+                            <span>📖</span> Dossier &amp; Libreto Oficial
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. FUGA 2026 -->
                 <div class="album-card">
                     <div class="album-genre">Jazz-Rock / Pop-Rock · 2026</div>
 
@@ -789,29 +934,48 @@
                     </div>
                 </div>
 
-                <!-- 4. EL NUEVO DISCO: 千里之行 始于足下 (TAO) -->
-                <div class="album-card highlight-tao">
-                    <div class="card-ribbon">NUEVO LP</div>
-                    <div class="album-genre">New Journey-2026</div>
+                <!-- 8. JAZZ 2: CUT THE ROLL & JAZZROCK -->
+                <div class="album-card">
+                    <div class="album-genre">Jazz-Rock II · 2026</div>
 
                     <div class="cover-vinyl-container">
-                        <img src="assets/img/portada_a_journey_of_a_thousand_miles.jpg" alt="千里之行 始于足下 - Tao" class="cover-art">
+                        <img src="assets/portada_cut the roll and jazzrock.png" alt="Cut the Roll & JazzRock" class="cover-art">
                         <div class="vinyl-disc">
-                            <div class="vinyl-label">TAO LP<br>14 TRACKS</div>
+                            <div class="vinyl-label">JAZZ 2<br>TRBAND</div>
                         </div>
                     </div>
 
-                    <h2 class="album-name">千里之行 始于足下</h2>
+                    <h2 class="album-name">Cut the Roll &amp; JazzRock</h2>
                     <p class="album-details">
-                        <strong>A Journey of a Thousand Miles.</strong> 14 cortes oficiales (8 cantados y 6 instrumentales). Formación: TRBAND + nuevo miembro: Mei-Ling Zhou (Erhu, Guzheng & Flauta Dizi).
+                        Pulsión rítmica sincopada, funk cinemático y virtuosismo eléctrico de alta precisión analógica.
                     </p>
 
                     <div class="album-actions">
-                        <a href="tocadiscos_virtual_tao.html" class="btn-action gold-main">
-                            <span>💿</span> Tocadiscos Virtual LP
+                        <a href="jazzrock_full_album.html" class="btn-action gold-main">
+                            <span>🎧</span> Reproductor LP
                         </a>
-                        <a href="ebook_tao_8caras.html" class="btn-action outline-gold">
-                            <span>📖</span> Dossier & Libreto Oficial
+                    </div>
+                </div>
+
+                <!-- 9. JAZZ 1: ONE THOUSAND OF COLOUR NOTES -->
+                <div class="album-card">
+                    <div class="album-genre">Jazz Fusion I · 2026</div>
+                    
+                    <div class="cover-vinyl-container">
+                        <img src="assets/portada_jazz.png" alt="One Thousand of Colour Notes" class="cover-art">
+                        <div class="vinyl-disc">
+                            <div class="vinyl-label">JAZZ 1<br>TRBAND</div>
+                        </div>
+                    </div>
+
+                    <h2 class="album-name">One Thousand of Colour Notes</h2>
+                    <p class="album-details">
+                        Exploración jazzística contemporánea, improvisación orgánica y riqueza tímbrica instrumental.
+                    </p>
+
+                    <div class="album-actions">
+                        <a href="one_thousand_full_album.html" class="btn-action gold-main">
+                            <span>🎧</span> Reproductor LP
                         </a>
                     </div>
                 </div>

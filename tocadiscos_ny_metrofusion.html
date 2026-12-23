@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NY METROFUSION · TRB · The Research Band (2027)</title>
+  <style>
+    /* ============================================================
+       NY METROFUSION — Identidad "Abismo Petróleo & Turquesa Neón"
+       Autocontenido · 100% offline · rutas relativas (./audio, ./img)
+       ============================================================ */
+    :root {
+      --bg: #120c09;
+      --bg-deep: #0d0806;
+      --panel: #1f1410;
+      --panel-2: #1a110d;
+      --line: #4a2e20;
+      --line-soft: rgba(74, 46, 32, 0.65);
+      --teal: #ff8a3d;
+      --teal-soft: rgba(255, 138, 61, 0.14);
+      --teal-glow: rgba(255, 138, 61, 0.38);
+      --ochre: #ffbf7a;
+      --ochre-soft: rgba(255, 191, 122, 0.14);
+      --amethyst: #ffb067;
+      --amethyst-soft: rgba(255, 176, 103, 0.12);
+      --text: #f5ece6;
+      --text-muted: #b89a86;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1100px 760px at 8% -12%, rgba(255, 138, 61, 0.10) 0%, transparent 55%),
+        radial-gradient(900px 680px at 104% 108%, rgba(255, 176, 103, 0.09) 0%, transparent 58%),
+        radial-gradient(700px 520px at 92% 0%, rgba(255, 191, 122, 0.05) 0%, transparent 60%),
+        linear-gradient(180deg, #1a110d 0%, var(--bg) 46%, var(--bg-deep) 100%);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Geometría sutil de fondo: retícula + arcos concéntricos */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 88% 8%, transparent 0 178px, rgba(255, 138, 61, 0.07) 179px, transparent 180px),
+        radial-gradient(circle at 88% 8%, transparent 0 268px, rgba(255, 176, 103, 0.05) 269px, transparent 270px),
+        radial-gradient(circle at 88% 8%, transparent 0 358px, rgba(255, 191, 122, 0.04) 359px, transparent 360px),
+        linear-gradient(rgba(255, 138, 61, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 138, 61, 0.035) 1px, transparent 1px);
+      background-size: auto, auto, auto, 84px 84px, 84px 84px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 88%);
+      mask-image: radial-gradient(ellipse at 50% 35%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 88%);
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+
+    ::selection { background: var(--teal); color: #1a0d05; }
+
+    /* HEADER */
+    header {
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 19, 24, 0.88);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 138, 61, 0.55);
+      box-shadow: 0 0 18px rgba(255, 138, 61, 0.22), 0 6px 16px rgba(0, 0, 0, 0.6);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      background: linear-gradient(120deg, #ffffff 0%, #ffe1c9 42%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ochre);
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .edition-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(167, 139, 250, 0.04));
+      color: #d9ceff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .edition-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amethyst);
+      box-shadow: 0 0 9px rgba(167, 139, 250, 0.9);
+    }
+
+    .btn-dedication {
+      background: linear-gradient(135deg, rgba(214, 179, 124, 0.16), rgba(255, 191, 122, 0.04));
+      border: 1px solid rgba(214, 179, 124, 0.55);
+      color: var(--ochre);
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-dedication:hover {
+      background: var(--ochre);
+      color: #1a1206;
+      box-shadow: 0 0 22px rgba(214, 179, 124, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-dedication svg { width: 15px; height: 15px; }
+
+    /* MAIN CONTAINER */
+    main {
+      flex: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 34px 24px 44px;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    @media (max-width: 1060px) {
+      main { grid-template-columns: 1fr; }
+      .player-card { position: static; }
+    }
+
+    /* PLAYER COLUMN (LEFT) */
+    .player-card {
+      background: linear-gradient(180deg, rgba(16, 33, 41, 0.92), rgba(12, 26, 32, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: sticky;
+      top: 96px;
+    }
+
+    /* CONMUTADOR TOCADISCOS / PORTADA */
+    .view-switcher {
+      display: flex;
+      background: rgba(6, 14, 18, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .view-tab {
+      flex: 1;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .view-tab:hover { color: var(--text); }
+
+    .view-tab.active {
+      background: linear-gradient(135deg, rgba(255, 138, 61, 0.16), rgba(255, 138, 61, 0.05));
+      border-color: rgba(255, 138, 61, 0.42);
+      color: var(--teal);
+      box-shadow: 0 0 14px rgba(255, 138, 61, 0.12);
+    }
+
+    /* ============================================================
+       TOCADISCOS VIRTUAL · VINILO TRANSLÚCIDO NARANJA / ÁMBAR
+       ============================================================ */
+    .turntable-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      margin-bottom: 22px;
+      background:
+        radial-gradient(circle at 62% 30%, rgba(255, 138, 61, 0.10) 0%, transparent 46%),
+        linear-gradient(150deg, #3a2214 0%, #1f120c 48%, #140c08 100%);
+      border: 1px solid rgba(255, 138, 61, 0.20);
+      box-shadow:
+        inset 0 1px 0 rgba(210, 255, 246, 0.10),
+        inset 0 0 70px rgba(0, 0, 0, 0.55),
+        0 16px 34px rgba(0, 0, 0, 0.7);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .turntable-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(115deg, rgba(210, 255, 246, 0.05) 0%, transparent 32%, transparent 68%, rgba(255, 138, 61, 0.04) 100%);
+      z-index: 1;
+    }
+
+    .turntable-wrap.hidden-view,
+    .artwork-wrap.hidden-view { display: none; }
+
+    .platter-base {
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #4a2a18 0%, #24130d 68%, #140c08 100%);
+      box-shadow:
+        0 0 0 4px #5a2f18,
+        0 0 0 8px #1a0e09,
+        0 0 34px rgba(255, 138, 61, 0.10),
+        0 18px 38px rgba(0, 0, 0, 0.85);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(-6%);
+      z-index: 2;
+    }
+
+    .vinyl-record {
+      width: 93%;
+      height: 93%;
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 138, 61, 0.07) 0%, rgba(44, 230, 184, 0.02) 40%, transparent 46%),
+        radial-gradient(circle at 34% 26%, rgba(214, 255, 247, 0.16) 0%, rgba(96, 214, 196, 0.06) 22%, transparent 44%),
+        repeating-radial-gradient(circle at 50% 50%,
+          #103138 0px, #103138 2px,
+          #2a160e 3px, #2a160e 4px,
+          #133941 5px, #133941 6px,
+          #1f110b 7px, #1f110b 8px),
+        radial-gradient(circle at 50% 50%, #7a3f1f 0%, #3d1f10 55%, #1a0d07 100%);
+      border: 1px solid rgba(44, 230, 184, 0.34);
+      box-shadow:
+        0 0 0 1px rgba(6, 14, 18, 0.9),
+        0 0 45px rgba(255, 138, 61, 0.14),
+        0 18px 42px rgba(0, 0, 0, 0.8),
+        inset 0 0 70px rgba(0, 0, 0, 0.62);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: box-shadow 0.35s ease;
+    }
+
+    .vinyl-record:hover {
+      box-shadow:
+        0 0 0 1px rgba(6, 14, 18, 0.9),
+        0 0 55px rgba(255, 138, 61, 0.20),
+        0 18px 42px rgba(0, 0, 0, 0.8),
+        inset 0 0 70px rgba(0, 0, 0, 0.62);
+    }
+
+    .vinyl-record::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: linear-gradient(135deg,
+        rgba(214, 255, 247, 0.10) 0%,
+        transparent 36%,
+        rgba(44, 230, 184, 0.06) 60%,
+        transparent 82%);
+      mix-blend-mode: screen;
+      z-index: 4;
+    }
+
+    .vinyl-record.spinning { animation: spinVinyl 1.818s linear infinite; }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(from 40deg,
+        rgba(214, 255, 247, 0) 0deg,
+        rgba(214, 255, 247, 0.22) 38deg,
+        rgba(255, 138, 61, 0.16) 58deg,
+        rgba(214, 255, 247, 0) 100deg,
+        rgba(4, 16, 20, 0.20) 155deg,
+        rgba(214, 255, 247, 0.16) 218deg,
+        rgba(255, 138, 61, 0.10) 250deg,
+        rgba(214, 255, 247, 0) 292deg,
+        rgba(167, 139, 250, 0.08) 322deg,
+        rgba(214, 255, 247, 0.10) 360deg);
+      mix-blend-mode: screen;
+      z-index: 3;
+    }
+
+    .vinyl-grooves {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-radial-gradient(
+        circle at center,
+        transparent 0px,
+        transparent 3px,
+        rgba(44, 230, 184, 0.055) 4px,
+        transparent 5px
+      );
+      z-index: 2;
+    }
+
+    .center-label {
+      width: 37%;
+      height: 37%;
+      border-radius: 50%;
+      position: relative;
+      z-index: 6;
+      overflow: hidden;
+      background: #1a0e09;
+      border: 2px solid rgba(44, 230, 184, 0.75);
+      box-shadow: 0 0 18px rgba(44, 230, 184, 0.25), 0 0 12px rgba(0, 0, 0, 0.65) inset;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .center-label-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.94) contrast(1.05) saturate(1.02);
+    }
+
+    .center-label-tag {
+      position: relative;
+      z-index: 7;
+      font-family: var(--mono);
+      font-size: 0.46rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #c9fff2;
+      background: rgba(5, 20, 23, 0.78);
+      border: 1px solid rgba(255, 138, 61, 0.38);
+      padding: 2px 6px;
+      border-radius: 8px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      margin-top: 30px;
+    }
+
+    .center-spindle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3ea 0%, #ff8a3d 42%, #7a3a12 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 8px rgba(44, 230, 184, 0.6);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      border: 1px solid rgba(210, 255, 246, 0.7);
+    }
+
+    .tonearm-assembly {
+      position: absolute;
+      top: 4%;
+      right: 3%;
+      width: 36%;
+      height: 92%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .tonearm-pivot {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #6a3f28 0%, #2a160f 70%, #140c08 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(210, 255, 246, 0.28);
+      border: 2px solid #4a6672;
+    }
+
+    .tonearm-counterweight {
+      position: absolute;
+      top: -9px;
+      left: 9px;
+      width: 22px;
+      height: 16px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #22343c, #5d7883, #2a160f);
+      border: 1px solid #7d99a4;
+    }
+
+    .tonearm-rest {
+      position: absolute;
+      top: 96px;
+      right: 24px;
+      width: 12px;
+      height: 16px;
+      background: #22343c;
+      border-radius: 3px;
+      border: 1px solid #5d7883;
+    }
+
+    .tonearm-rod-wrapper {
+      position: absolute;
+      top: 33px;
+      right: 35px;
+      transform-origin: 0 0;
+      transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .tonearm-rod-svg {
+      width: 120px;
+      height: 265px;
+      overflow: visible;
+      filter: drop-shadow(3px 8px 10px rgba(0, 0, 0, 0.65));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .tonearm-rod-wrapper.cue-lifted .tonearm-rod-svg {
+      transform: translateY(-7px) scale(1.03);
+      filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.5));
+    }
+
+    .turntable-rpm-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 1.4px;
+      color: rgba(44, 230, 184, 0.78);
+      text-transform: uppercase;
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    /* PORTADA CUADRADA */
+    .artwork-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 42px rgba(255, 138, 61, 0.12);
+      border: 1px solid rgba(44, 230, 184, 0.28);
+      background: #120a07;
+    }
+
+    .artwork-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .artwork-img.playing { animation: subtlePulse 5s infinite alternate ease-in-out; }
+
+    @keyframes subtlePulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.025); }
+    }
+
+    .track-meta { text-align: center; margin-bottom: 20px; }
+
+    .diptych-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(44, 230, 184, 0.32);
+      margin-bottom: 10px;
+    }
+
+    .current-title {
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .current-artist {
+      font-size: 0.8rem;
+      color: var(--ochre);
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    /* TIMELINE */
+    .timeline-wrap { margin-bottom: 18px; }
+
+    .time-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(210, 255, 246, 0.10);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid rgba(30, 58, 70, 0.8);
+    }
+
+    .time-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #128f72, var(--teal));
+      border-radius: 10px;
+      position: relative;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 12px rgba(255, 138, 61, 0.38);
+    }
+
+    .time-bar-fill::after {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: -5px;
+      width: 14px;
+      height: 14px;
+      background: #fff3ea;
+      border: 2px solid var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--teal-glow);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .time-bar-bg:hover .time-bar-fill::after { opacity: 1; }
+
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-family: var(--mono);
+    }
+
+    /* CONTROLS */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    .ctrl-btn:hover { color: var(--text); transform: scale(1.1); }
+
+    .ctrl-btn.active {
+      color: var(--teal);
+      filter: drop-shadow(0 0 6px rgba(44, 230, 184, 0.5));
+    }
+
+    .btn-play {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), #149e7f);
+      color: #1a0d05;
+      box-shadow: 0 6px 22px rgba(44, 230, 184, 0.32);
+    }
+
+    .btn-play:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #5ff5cf, var(--teal));
+      color: #1a0d05;
+      box-shadow: 0 8px 28px rgba(44, 230, 184, 0.45);
+    }
+
+    /* VOLUME */
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 10px;
+    }
+
+    .vol-icon { color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+    .vol-icon:hover { color: var(--teal); }
+
+    .vol-slider {
+      width: 130px;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(210, 255, 246, 0.14);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px rgba(255, 138, 61, 0.55);
+      cursor: pointer;
+    }
+
+    .vol-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px rgba(255, 138, 61, 0.55);
+      cursor: pointer;
+    }
+
+    /* PLAYLIST COLUMN (RIGHT) */
+    .playlist-card {
+      background: linear-gradient(180deg, rgba(16, 33, 41, 0.90), rgba(12, 26, 32, 0.92));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .playlist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .playlist-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--amethyst);
+      margin-bottom: 7px;
+    }
+
+    .playlist-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      line-height: 1.15;
+    }
+
+    .playlist-subtitle {
+      font-size: 0.78rem;
+      color: var(--ochre);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .playlist-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: right;
+      letter-spacing: 0.6px;
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+
+    .playlist-count strong { color: var(--teal); font-weight: 700; }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      background: rgba(210, 255, 246, 0.018);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .track-item:hover {
+      background: rgba(44, 230, 184, 0.055);
+      transform: translateX(4px);
+      border-color: rgba(255, 138, 61, 0.22);
+    }
+
+    .track-item.active {
+      background: linear-gradient(90deg, rgba(255, 138, 61, 0.16), rgba(44, 230, 184, 0.02));
+      border-color: rgba(255, 138, 61, 0.55);
+      border-left: 3px solid var(--teal);
+      padding-left: 13px;
+      box-shadow: 0 4px 18px rgba(255, 138, 61, 0.10);
+    }
+
+    .track-idx {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ochre);
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .track-item.active .track-idx { color: var(--teal); }
+
+    .track-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 138, 61, 0.22);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .track-info { flex: 1; min-width: 0; }
+
+    .track-name {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f3fbf9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .track-item.active .track-name { color: var(--teal); }
+
+    .track-sub {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .track-badge-mini { color: var(--ochre); font-weight: 700; }
+
+    .track-duration {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .track-item.active .track-duration { color: var(--teal); }
+
+    .playing-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      width: 24px;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .track-item.active.is-playing .playing-bars { display: flex; }
+    .track-item.active.is-playing .track-idx { display: none; }
+
+    .bar {
+      width: 3px;
+      background: var(--teal);
+      box-shadow: 0 0 6px rgba(255, 138, 61, 0.55);
+      animation: jump 0.8s infinite alternate ease-in-out;
+    }
+    .bar:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+    .bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+    .bar:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+
+    @keyframes jump {
+      0% { height: 3px; }
+      100% { height: 14px; }
+    }
+
+    /* MODAL DEDICATORIA */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 12, 0.88);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .modal-card {
+      background: linear-gradient(180deg, #2a1810, #1a110d);
+      border: 1px solid rgba(44, 230, 184, 0.45);
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 46px rgba(255, 138, 61, 0.14);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.open .modal-card { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--teal); }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 24px;
+    }
+
+    .modal-title svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .modal-text {
+      color: #c8dcd9;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .modal-text strong { color: var(--ochre); }
+    .modal-text em { color: #d9ceff; font-style: normal; }
+
+    .modal-sign {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.86rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.76rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      border-top: 1px solid var(--line);
+      letter-spacing: 0.4px;
+    }
+
+    footer strong { color: var(--ochre); font-weight: 700; letter-spacing: 1.4px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 760px) {
+      header { padding: 14px 18px; flex-wrap: wrap; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .edition-chip { font-size: 0.64rem; padding: 6px 10px; }
+      .brand-title { font-size: 1rem; letter-spacing: 1.6px; }
+      .brand-logo { width: 46px; height: 46px; }
+      main { padding: 22px 14px 34px; gap: 20px; }
+      .player-card, .playlist-card { padding: 20px; border-radius: 18px; }
+      .playlist-header { align-items: flex-start; }
+      .playlist-count { text-align: left; }
+      .track-item { gap: 10px; padding: 10px 12px; }
+      .track-thumb { width: 40px; height: 40px; }
+      .track-sub { display: none; }
+      .current-title { font-size: 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vinyl-record.spinning,
+      .artwork-img.playing,
+      .bar { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="assets/img/portada_ny_metrofusion.jpeg" alt="Portada de NY Metrofusion" class="brand-logo">
+      <div class="brand-text">
+        <div class="brand-title">NY Metrofusion</div>
+        <div class="brand-sub">TRB · The Research Band · 2027</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="khem_aura_records.html#studio" class="btn-dedication" style="text-decoration: none;">← Khem Aura Records</a>
+      <span class="edition-chip"><span class="dot"></span>Edición Especial · 1 de Enero 2027</span>
+      <button class="btn-dedication" onclick="toggleModal(true)" title="Abrir dedicatoria">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Dedicatoria
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP -->
+  <main>
+    <!-- LEFT: CURRENT TRACK PLAYER -->
+    <section class="player-card">
+      <!-- CONMUTADOR TOCADISCOS / PORTADA -->
+      <div class="view-switcher" role="tablist" aria-label="Vista del reproductor">
+        <button class="view-tab active" id="tabTurntable" onclick="setPlayerView('turntable')" role="tab" aria-selected="true">Tocadiscos</button>
+        <button class="view-tab" id="tabCover" onclick="setPlayerView('cover')" role="tab" aria-selected="false">Portada</button>
+      </div>
+
+      <!-- TOCADISCOS VIRTUAL (VINILO TRANSLÚCIDO NARANJA / ÁMBAR) -->
+      <div class="turntable-wrap" id="turntableWrap">
+        <div class="platter-base">
+          <div class="vinyl-record" id="vinylRecord" onclick="togglePlay()" title="Clic para reproducir / pausar" role="button" aria-label="Reproducir o pausar">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-sheen"></div>
+            <div class="center-label">
+              <img id="vinylLabelImg" src="assets/img/portada_ny_metrofusion.jpeg" alt="Galleta del vinilo con la portada" class="center-label-img">
+              <div class="center-label-tag">TRB · 33 ⅓ RPM</div>
+            </div>
+            <div class="center-spindle"></div>
+          </div>
+        </div>
+
+        <div class="tonearm-assembly">
+          <div class="tonearm-pivot">
+            <div class="tonearm-counterweight"></div>
+          </div>
+          <div class="tonearm-rest"></div>
+          <div class="tonearm-rod-wrapper cue-lifted" id="tonearmRodWrapper" style="transform: rotate(-28deg);">
+            <svg class="tonearm-rod-svg" viewBox="0 0 180 380" aria-hidden="true">
+              <defs>
+                <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7d99a4" />
+                  <stop offset="35%" stop-color="#fff3ea" />
+                  <stop offset="60%" stop-color="#a9c4c9" />
+                  <stop offset="100%" stop-color="#6a3f28" />
+                </linearGradient>
+                <linearGradient id="headshellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#17343c" />
+                  <stop offset="100%" stop-color="#08181d" />
+                </linearGradient>
+              </defs>
+              <path d="M 0,0 C -5,70 -35,140 -20,230 C -10,290 -35,320 -50,350" fill="none" stroke="url(#chromeGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <polygon points="-58,345 -38,348 -45,372 -65,368" fill="url(#headshellGrad)" stroke="#5d7883" stroke-width="1.4" />
+              <rect x="-56" y="365" width="8" height="6" fill="#ff8a3d" rx="1" />
+              <line x1="-52" y1="371" x2="-54" y2="378" stroke="#ffb067" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="turntable-rpm-badge">GEOMETRY OF SILENCE · 33 ⅓ RPM</div>
+      </div>
+
+      <!-- PORTADA CUADRADA -->
+      <div class="artwork-wrap hidden-view" id="artworkWrap">
+        <img id="artwork" src="assets/img/portada_ny_metrofusion.jpeg" alt="Portada de NY Metrofusion" class="artwork-img">
+      </div>
+
+      <div class="track-meta">
+        <span id="badge" class="diptych-badge">Pista 01 · TRB 2027</span>
+        <h2 id="title" class="current-title">Before the Silence Falls</h2>
+        <div class="current-artist">TRB · The Research Band · 2027</div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline-wrap">
+        <div class="time-bar-bg" id="progressContainer" onclick="seek(event)" role="slider" aria-label="Progreso de la pista" tabindex="0">
+          <div class="time-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="time-labels">
+          <span id="currentTime">0:00</span>
+          <span id="totalDuration">0:00</span>
+        </div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Aleatorio" aria-label="Aleatorio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+
+        <button class="ctrl-btn" onclick="prevTrack()" title="Anterior" aria-label="Pista anterior">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+
+        <button class="ctrl-btn btn-play" id="playBtn" onclick="togglePlay()" title="Reproducir / Pausa" aria-label="Reproducir o pausar">
+          <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+
+        <button class="ctrl-btn" onclick="nextTrack()" title="Siguiente" aria-label="Pista siguiente">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+
+        <button class="ctrl-btn" id="loopBtn" onclick="toggleLoop()" title="Repetir" aria-label="Repetir pista">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+      </div>
+
+      <!-- VOLUME -->
+      <div class="volume-wrap">
+        <div class="vol-icon" onclick="toggleMute()" title="Silenciar" role="button" aria-label="Silenciar">
+          <svg id="volIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </div>
+        <input type="range" id="volumeSlider" class="vol-slider" min="0" max="1" step="0.01" value="0.9" oninput="setVolume(this.value)" aria-label="Volumen">
+      </div>
+    </section>
+
+    <!-- RIGHT: PLAYLIST -->
+    <section class="playlist-card">
+      <div class="playlist-header">
+        <div>
+          <div class="playlist-eyebrow">Álbum de estudio · Rock progresivo</div>
+          <h3 class="playlist-title">NY Metrofusion</h3>
+          <div class="playlist-subtitle">TRB · The Research Band · 2027</div>
+        </div>
+        <div class="playlist-count">
+          <strong>15 pistas</strong> · 72:24<br>
+          Edición Especial · 1 de Enero 2027
+        </div>
+      </div>
+      <div class="track-list" id="trackListContainer">
+        <!-- Renderizado por JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATION MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="toggleModal(false)" aria-label="Cerrar">&times;</button>
+      <h3 class="modal-title" id="modalTitle">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        La geometría del silencio
+      </h3>
+      <div class="modal-text">
+        <p>Para mis hermanos, con todo mi cariño:</p>
+        <br>
+        <p>He preparado este disco pensando en vosotros, para que lo tengáis siempre a mano y lo disfrutéis tanto en casa como en el coche.</p>
+        <br>
+        <p><strong>NY METROFUSION</strong> es un viaje de urban fusion en doce movimientos: guitarras afiladas, arcos de piedra, compases que se rompen y vuelven a encajar, y la ciudad como pulso, la fusión como camino. Doce piezas que dibujan un mapa entre lo antiguo y lo eléctrico.</p>
+        <br>
+        <p>Ojalá cada tema os haga viajar, emocionaros y sentir todo el cariño con el que está compuesto y producido.</p>
+      </div>
+      <div class="modal-sign">
+        <span>Eduardo Ramírez de Cartagena</span>
+        <span style="color:var(--teal);">TRB · The Research Band · Khem Aura Records (2027)</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>NY METROFUSION</strong> · TRB · The Research Band · 2027<br>
+    Obra Original de Eduardo Ramírez de Cartagena · Khem Aura Records &copy; 2027<br>
+    Reproductor Portátil Diseñado para Uso Autónomo en Pendrive USB (100% Offline)
+  </footer>
+
+  <!-- AUDIO ELEMENT -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script>
+    /* ============================================================
+       LISTA DE PISTAS
+       Generada por escaneo automático de assets/audio/ny_metrofusion/ y ./img/:
+       - Portada detectada en assets/img/portada_ny_metrofusion.jpeg
+       - 12 MP3 leídos en su orden oficial (etiquetas ID3 TRCK)
+       - Duraciones exactas leídas de cada archivo (mm:ss)
+       Nota: al abrir con doble clic (file://) el navegador no puede
+       listar carpetas por seguridad, por eso el resultado del escaneo
+       queda embebido aquí. Las rutas son 100% relativas.
+       ============================================================ */
+    const COVER = 'assets/img/portada_ny_metrofusion.jpeg';
+
+    const tracks = [
+      { num: 1,  title: 'Fractal Horizons',   file: 'assets/audio/ny_metrofusion/01Fractal horizons.mp3',   cover: COVER, dur: '5:15' },
+      { num: 2,  title: 'NY Metrofusion',   file: 'assets/audio/ny_metrofusion/02NY Metrofusion.mp3',   cover: COVER, dur: '4:56' },
+      { num: 3,  title: 'City of Promises with You',   file: 'assets/audio/ny_metrofusion/03City of Promises with you.mp3',   cover: COVER, dur: '5:18' },
+      { num: 4,  title: 'Morning Light on Madison',   file: 'assets/audio/ny_metrofusion/04Morning Light on Madison.mp3',   cover: COVER, dur: '5:00' },
+      { num: 5,  title: 'Blue Geometry',   file: 'assets/audio/ny_metrofusion/05Blue geometry.mp3',   cover: COVER, dur: '4:37' },
+      { num: 6,  title: 'Hide Park Bridge',   file: 'assets/audio/ny_metrofusion/06Hyde park bridge.mp3',   cover: COVER, dur: '4:38' },
+      { num: 7,  title: 'Cardboard Crown',   file: 'assets/audio/ny_metrofusion/07Cardboard crown.mp3',   cover: COVER, dur: '5:13' },
+      { num: 8,  title: 'Amber Reflections',   file: 'assets/audio/ny_metrofusion/08Amber reflections.mp3',   cover: COVER, dur: '5:19' },
+      { num: 9,  title: 'Footsteps out of Symmetry',   file: 'assets/audio/ny_metrofusion/09Footsteps out of symmetry.mp3',   cover: COVER, dur: '4:42' },
+      { num: 10,  title: 'Shifting Grace',   file: 'assets/audio/ny_metrofusion/10Shifting Grace.mp3',   cover: COVER, dur: '4:44' },
+      { num: 11,  title: 'Don\'t Let Me Freeze',   file: 'assets/audio/ny_metrofusion/11Don’t let me freeze.mp3',   cover: COVER, dur: '4:25' },
+      { num: 12,  title: 'Mango on My Seat',   file: 'assets/audio/ny_metrofusion/12Mango on my seat.mp3',   cover: COVER, dur: '4:32' },
+      { num: 13,  title: 'Paper Plane',   file: 'assets/audio/ny_metrofusion/13Paper plane.mp3',   cover: COVER, dur: '4:44' },
+      { num: 14,  title: 'Plastic Goldfish',   file: 'assets/audio/ny_metrofusion/14Plastic goldfish.mp3',   cover: COVER, dur: '4:46' },
+      { num: 15,  title: 'You Are Our True Believer',   file: 'assets/audio/ny_metrofusion/15You are our true believer.mp3',   cover: COVER, dur: '4:15' }
+    ];
+
+    let currentIndex = 0;
+    let isPlaying = false;
+    let isShuffle = false;
+    let isLoop = false;
+    let previousVolume = 0.9;
+
+    const audio = document.getElementById('audioPlayer');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const artwork = document.getElementById('artwork');
+    const titleEl = document.getElementById('title');
+    const badgeEl = document.getElementById('badge');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalDurationEl = document.getElementById('totalDuration');
+    const trackListContainer = document.getElementById('trackListContainer');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const loopBtn = document.getElementById('loopBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volIcon = document.getElementById('volIcon');
+    const vinylRecord = document.getElementById('vinylRecord');
+    const vinylLabelImg = document.getElementById('vinylLabelImg');
+    const tonearmRodWrapper = document.getElementById('tonearmRodWrapper');
+    const turntableWrap = document.getElementById('turntableWrap');
+    const artworkWrap = document.getElementById('artworkWrap');
+    const tabTurntable = document.getElementById('tabTurntable');
+    const tabCover = document.getElementById('tabCover');
+
+    const REST_ANGLE = -28;
+
+    function getTrackArmAngle(index) {
+      return 8 + (index * 1.75);
+    }
+
+    function setPlayerView(view) {
+      const showDeck = view === 'turntable';
+      turntableWrap.classList.toggle('hidden-view', !showDeck);
+      artworkWrap.classList.toggle('hidden-view', showDeck);
+      tabTurntable.classList.toggle('active', showDeck);
+      tabCover.classList.toggle('active', !showDeck);
+      tabTurntable.setAttribute('aria-selected', String(showDeck));
+      tabCover.setAttribute('aria-selected', String(!showDeck));
+    }
+
+    // SVGs
+    const playSvg = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+    const pauseSvg = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+    const volHighSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+    const volMuteSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+
+    // INIT
+    function init() {
+      renderPlaylist();
+      loadTrack(0, false);
+      audio.volume = 0.9;
+
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('ended', onTrackEnded);
+      audio.addEventListener('loadedmetadata', () => {
+        const exact = formatTime(audio.duration);
+        totalDurationEl.textContent = exact;
+        // Afina la duración exacta en la lista y en el manifiesto
+        if (tracks[currentIndex]) {
+          tracks[currentIndex].dur = exact;
+          const row = document.getElementById(`track-duration-${currentIndex}`);
+          if (row) row.textContent = exact;
+        }
+      });
+
+      // Atajos de teclado
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlay();
+        } else if (e.code === 'ArrowRight' && audio.duration) {
+          audio.currentTime = Math.min(audio.currentTime + 5, audio.duration);
+        } else if (e.code === 'ArrowLeft' && audio.duration) {
+          audio.currentTime = Math.max(audio.currentTime - 5, 0);
+        }
+      });
+    }
+
+    // RENDER PLAYLIST
+    function renderPlaylist() {
+      trackListContainer.innerHTML = '';
+      tracks.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = `track-item ${i === currentIndex ? 'active' : ''}`;
+        item.id = `track-item-${i}`;
+        item.onclick = () => loadTrack(i, true);
+        item.innerHTML = `
+          <div class="track-idx">${String(t.num).padStart(2, '0')}</div>
+          <div class="playing-bars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+          <img src="${t.cover}" alt="Portada de ${t.title}" class="track-thumb" loading="lazy">
+          <div class="track-info">
+            <div class="track-name">${t.title}</div>
+            <div class="track-sub">
+              <span class="track-badge-mini">TRB · 2027</span>
+              <span>·</span>
+              <span>Pista ${String(t.num).padStart(2, '0')}</span>
+            </div>
+          </div>
+          <div class="track-duration" id="track-duration-${i}">${t.dur}</div>
+        `;
+        trackListContainer.appendChild(item);
+      });
+    }
+
+    // LOAD TRACK
+    function loadTrack(index, autoPlay = true) {
+      currentIndex = index;
+      const track = tracks[currentIndex];
+
+      audio.src = track.file;
+      titleEl.textContent = track.title;
+      badgeEl.textContent = `Pista ${String(track.num).padStart(2, '0')} · TRB 2027`;
+      artwork.src = track.cover;
+      vinylLabelImg.src = track.cover;
+      totalDurationEl.textContent = track.dur;
+      currentTimeEl.textContent = '0:00';
+      progressBar.style.width = '0%';
+
+      updatePlaylistUI();
+
+      if (autoPlay) {
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayUI();
+        }).catch(e => {
+          console.log('Playback error:', e);
+        });
+      } else {
+        isPlaying = false;
+        tonearmRodWrapper.style.transform = `rotate(${REST_ANGLE}deg)`;
+        updatePlayUI();
+      }
+    }
+
+    // PLAY / PAUSE
+    function togglePlay() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayUI();
+        }).catch(e => {
+          console.log('Playback error:', e);
+        });
+      }
+      updatePlayUI();
+    }
+
+    function updatePlayUI() {
+      playIcon.innerHTML = isPlaying ? pauseSvg : playSvg;
+      playBtn.setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
+      if (isPlaying) {
+        artwork.classList.add('playing');
+        vinylRecord.classList.add('spinning');
+        tonearmRodWrapper.style.transform = `rotate(${getTrackArmAngle(currentIndex)}deg)`;
+        tonearmRodWrapper.classList.remove('cue-lifted');
+      } else {
+        artwork.classList.remove('playing');
+        vinylRecord.classList.remove('spinning');
+        tonearmRodWrapper.classList.add('cue-lifted');
+      }
+      updatePlaylistUI();
+    }
+
+    function updatePlaylistUI() {
+      document.querySelectorAll('.track-item').forEach((item, i) => {
+        if (i === currentIndex) {
+          item.classList.add('active');
+          item.classList.toggle('is-playing', isPlaying);
+        } else {
+          item.classList.remove('active', 'is-playing');
+        }
+      });
+    }
+
+    // NEXT / PREV
+    function nextTrack() {
+      if (isShuffle) {
+        let rand = Math.floor(Math.random() * tracks.length);
+        while (rand === currentIndex && tracks.length > 1) {
+          rand = Math.floor(Math.random() * tracks.length);
+        }
+        loadTrack(rand, true);
+      } else {
+        const next = (currentIndex + 1) % tracks.length;
+        loadTrack(next, true);
+      }
+    }
+
+    function prevTrack() {
+      if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+      } else {
+        const prev = (currentIndex - 1 + tracks.length) % tracks.length;
+        loadTrack(prev, true);
+      }
+    }
+
+    function onTrackEnded() {
+      if (isLoop) {
+        audio.currentTime = 0;
+        audio.play();
+      } else {
+        nextTrack();
+      }
+    }
+
+    // SHUFFLE / LOOP
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle('active', isShuffle);
+    }
+
+    function toggleLoop() {
+      isLoop = !isLoop;
+      loopBtn.classList.toggle('active', isLoop);
+    }
+
+    // TIMELINE PROGRESS & SEEK
+    function updateProgress() {
+      if (audio.duration) {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressBar.style.width = percent + '%';
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+      }
+    }
+
+    function seek(e) {
+      const container = document.getElementById('progressContainer');
+      const rect = container.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const width = rect.width;
+      if (audio.duration) {
+        const ratio = Math.min(Math.max(clickX / width, 0), 1);
+        audio.currentTime = ratio * audio.duration;
+      }
+    }
+
+    function formatTime(seconds) {
+      if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+      const total = Math.round(seconds);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    // VOLUME
+    function setVolume(val) {
+      audio.volume = val;
+      volIcon.innerHTML = Number(val) === 0 ? volMuteSvg : volHighSvg;
+    }
+
+    function toggleMute() {
+      if (audio.volume > 0) {
+        previousVolume = audio.volume;
+        audio.volume = 0;
+        volumeSlider.value = 0;
+        volIcon.innerHTML = volMuteSvg;
+      } else {
+        audio.volume = previousVolume || 0.8;
+        volumeSlider.value = audio.volume;
+        volIcon.innerHTML = volHighSvg;
+      }
+    }
+
+    // MODAL
+    function toggleModal(show) {
+      const modal = document.getElementById('modalOverlay');
+      modal.classList.toggle('open', show);
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'modalOverlay') toggleModal(false);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape') toggleModal(false);
+    });
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
