@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNFILMED SCORES · TRB · The Research Band (2027)</title>
+  <style>
+    /* ============================================================
+       UNFILMED SCORES — Identidad "Sala de Cine · Terciopelo Carmesí & Oro Proyector"
+       Autocontenido · rutas relativas (assets/audio/unfilmed_scores, assets/img)
+       ============================================================ */
+    :root {
+      --bg: #0b070a;
+      --bg-deep: #060406;
+      --panel: #170d12;
+      --panel-2: #12090e;
+      --line: #3b1c28;
+      --line-soft: rgba(59, 28, 40, 0.7);
+      --crimson: #fb3758;
+      --crimson-deep: #c81034;
+      --crimson-soft: rgba(251, 55, 88, 0.14);
+      --crimson-glow: rgba(251, 55, 88, 0.38);
+      --gold: #f2c46d;
+      --gold-soft: rgba(242, 196, 109, 0.14);
+      --neon: #38bdf8;
+      --neon-soft: rgba(56, 189, 248, 0.12);
+      --text: #f7eef2;
+      --text-muted: #b08f9b;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1100px 760px at 8% -12%, rgba(251, 55, 88, 0.13) 0%, transparent 55%),
+        radial-gradient(900px 680px at 104% 108%, rgba(56, 189, 248, 0.08) 0%, transparent 58%),
+        radial-gradient(720px 520px at 88% 0%, rgba(242, 196, 109, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #14090e 0%, var(--bg) 46%, var(--bg-deep) 100%);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Haz sutil de proyector de cine + viñeta lateral */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        conic-gradient(from 215deg at 14% -8%, transparent 0deg, rgba(242, 196, 109, 0.06) 14deg, rgba(251, 55, 88, 0.03) 26deg, transparent 40deg),
+        radial-gradient(circle at 88% 10%, transparent 0 180px, rgba(251, 55, 88, 0.06) 181px, transparent 182px),
+        radial-gradient(circle at 88% 10%, transparent 0 280px, rgba(56, 189, 248, 0.04) 281px, transparent 282px),
+        linear-gradient(rgba(242, 196, 109, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 196, 109, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, auto, 96px 96px, 96px 96px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 0%, rgba(0,0,0,0.5) 58%, transparent 90%);
+      mask-image: radial-gradient(ellipse at 50% 35%, #000 0%, rgba(0,0,0,0.5) 58%, transparent 90%);
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+
+    ::selection { background: var(--crimson); color: #ffffff; }
+
+    /* HEADER */
+    header {
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 7, 10, 0.90);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      border: 1px solid rgba(242, 196, 109, 0.55);
+      box-shadow: 0 0 18px rgba(251, 55, 88, 0.25), 0 6px 16px rgba(0, 0, 0, 0.7);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      background: linear-gradient(120deg, #ffffff 0%, #fce8c0 45%, var(--gold) 78%, var(--crimson) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--gold);
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .edition-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.04));
+      color: #c8eeff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .edition-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 9px rgba(251, 55, 88, 0.95);
+    }
+
+    .btn-credits {
+      background: linear-gradient(135deg, rgba(242, 196, 109, 0.18), rgba(251, 55, 88, 0.08));
+      border: 1px solid rgba(242, 196, 109, 0.55);
+      color: var(--gold);
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-credits:hover {
+      background: var(--gold);
+      color: #160a0d;
+      box-shadow: 0 0 22px rgba(242, 196, 109, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      flex: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 34px 24px 44px;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    @media (max-width: 1060px) {
+      main { grid-template-columns: 1fr; }
+      .player-card { position: static; }
+    }
+
+    /* PLAYER COLUMN (LEFT) */
+    .player-card {
+      background: linear-gradient(180deg, rgba(23, 13, 18, 0.94), rgba(16, 9, 13, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: sticky;
+      top: 96px;
+    }
+
+    /* CONMUTADOR TOCADISCOS / PORTADA */
+    .view-switcher {
+      display: flex;
+      background: rgba(8, 4, 6, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .view-tab {
+      flex: 1;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .view-tab:hover { color: var(--text); }
+
+    .view-tab.active {
+      background: linear-gradient(135deg, rgba(251, 55, 88, 0.22), rgba(242, 196, 109, 0.08));
+      border-color: rgba(251, 55, 88, 0.5);
+      color: var(--gold);
+      box-shadow: 0 0 16px rgba(251, 55, 88, 0.16);
+    }
+
+    /* ============================================================
+       TOCADISCOS VIRTUAL · VINILO RUBÍ CARMESÍ TRANSLÚCIDO
+       ============================================================ */
+    .turntable-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      margin-bottom: 22px;
+      background:
+        radial-gradient(circle at 62% 30%, rgba(251, 55, 88, 0.12) 0%, transparent 46%),
+        radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.06) 0%, transparent 44%),
+        linear-gradient(150deg, #271019 0%, #14080d 50%, #090406 100%);
+      border: 1px solid rgba(251, 55, 88, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 226, 200, 0.10),
+        inset 0 0 70px rgba(0, 0, 0, 0.62),
+        0 16px 34px rgba(0, 0, 0, 0.78);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .turntable-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(115deg, rgba(255, 220, 200, 0.05) 0%, transparent 32%, transparent 68%, rgba(251, 55, 88, 0.05) 100%);
+      z-index: 1;
+    }
+
+    .turntable-wrap.hidden-view,
+    .artwork-wrap.hidden-view { display: none; }
+
+    .platter-base {
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #381320 0%, #1c0910 68%, #0a0406 100%);
+      box-shadow:
+        0 0 0 4px #2a1019,
+        0 0 0 8px #0c0508,
+        0 0 36px rgba(251, 55, 88, 0.14),
+        0 18px 38px rgba(0, 0, 0, 0.88);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(-6%);
+      z-index: 2;
+    }
+
+    .vinyl-record {
+      width: 93%;
+      height: 93%;
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(251, 55, 88, 0.10) 0%, rgba(251, 55, 88, 0.03) 40%, transparent 46%),
+        radial-gradient(circle at 34% 26%, rgba(255, 215, 195, 0.16) 0%, rgba(251, 55, 88, 0.08) 22%, transparent 44%),
+        repeating-radial-gradient(circle at 50% 50%,
+          #2c0c16 0px, #2c0c16 2px,
+          #19060d 3px, #19060d 4px,
+          #37101c 5px, #37101c 6px,
+          #120509 7px, #120509 8px),
+        radial-gradient(circle at 50% 50%, #4d1223 0%, #260912 55%, #120408 100%);
+      border: 1px solid rgba(251, 55, 88, 0.38);
+      box-shadow:
+        0 0 0 1px rgba(10, 4, 7, 0.92),
+        0 0 46px rgba(251, 55, 88, 0.16),
+        0 18px 42px rgba(0, 0, 0, 0.85),
+        inset 0 0 70px rgba(0, 0, 0, 0.65);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: box-shadow 0.35s ease;
+    }
+
+    .vinyl-record:hover {
+      box-shadow:
+        0 0 0 1px rgba(10, 4, 7, 0.92),
+        0 0 58px rgba(251, 55, 88, 0.25),
+        0 18px 42px rgba(0, 0, 0, 0.85),
+        inset 0 0 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .vinyl-record::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: linear-gradient(135deg,
+        rgba(255, 226, 210, 0.11) 0%,
+        transparent 36%,
+        rgba(251, 55, 88, 0.08) 60%,
+        transparent 82%);
+      mix-blend-mode: screen;
+      z-index: 4;
+    }
+
+    .vinyl-record.spinning { animation: spinVinyl 1.818s linear infinite; }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(from 40deg,
+        rgba(255, 225, 200, 0) 0deg,
+        rgba(255, 225, 200, 0.20) 38deg,
+        rgba(251, 55, 88, 0.18) 58deg,
+        rgba(255, 225, 200, 0) 100deg,
+        rgba(12, 4, 7, 0.22) 155deg,
+        rgba(242, 196, 109, 0.14) 218deg,
+        rgba(251, 55, 88, 0.12) 250deg,
+        rgba(255, 225, 200, 0) 292deg,
+        rgba(56, 189, 248, 0.09) 322deg,
+        rgba(255, 225, 200, 0.10) 360deg);
+      mix-blend-mode: screen;
+      z-index: 3;
+    }
+
+    .vinyl-grooves {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-radial-gradient(
+        circle at center,
+        transparent 0px,
+        transparent 3px,
+        rgba(251, 55, 88, 0.06) 4px,
+        transparent 5px
+      );
+      z-index: 2;
+    }
+
+    .center-label {
+      width: 37%;
+      height: 37%;
+      border-radius: 50%;
+      position: relative;
+      z-index: 6;
+      overflow: hidden;
+      background: #14070b;
+      border: 2px solid rgba(242, 196, 109, 0.85);
+      box-shadow: 0 0 18px rgba(242, 196, 109, 0.28), 0 0 12px rgba(0, 0, 0, 0.7) inset;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .center-label-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.95) contrast(1.06);
+    }
+
+    .center-label-tag {
+      position: relative;
+      z-index: 7;
+      font-family: var(--mono);
+      font-size: 0.45rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffebc7;
+      background: rgba(14, 5, 8, 0.82);
+      border: 1px solid rgba(242, 196, 109, 0.45);
+      padding: 2px 6px;
+      border-radius: 8px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      margin-top: 32px;
+    }
+
+    .center-spindle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff5dc 0%, var(--gold) 48%, #734c16 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 8px rgba(242, 196, 109, 0.65);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      border: 1px solid rgba(255, 235, 199, 0.8);
+    }
+
+    .tonearm-assembly {
+      position: absolute;
+      top: 4%;
+      right: 3%;
+      width: 36%;
+      height: 92%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .tonearm-pivot {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #5b454d 0%, #26161c 70%, #10080b 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 230, 210, 0.28);
+      border: 2px solid #745560;
+    }
+
+    .tonearm-counterweight {
+      position: absolute;
+      top: -9px;
+      left: 9px;
+      width: 22px;
+      height: 16px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #2d1b22, #82616d, #1f1116);
+      border: 1px solid #a17f8b;
+    }
+
+    .tonearm-rest {
+      position: absolute;
+      top: 96px;
+      right: 24px;
+      width: 12px;
+      height: 16px;
+      background: #2f1a21;
+      border-radius: 3px;
+      border: 1px solid #745560;
+    }
+
+    .tonearm-rod-wrapper {
+      position: absolute;
+      top: 33px;
+      right: 35px;
+      transform-origin: 0 0;
+      transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .tonearm-rod-svg {
+      width: 120px;
+      height: 265px;
+      overflow: visible;
+      filter: drop-shadow(3px 8px 10px rgba(0, 0, 0, 0.7));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .tonearm-rod-wrapper.cue-lifted .tonearm-rod-svg {
+      transform: translateY(-7px) scale(1.03);
+      filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.55));
+    }
+
+    .turntable-rpm-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 1.4px;
+      color: rgba(242, 196, 109, 0.85);
+      text-transform: uppercase;
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    /* PORTADA CUADRADA */
+    .artwork-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 42px rgba(251, 55, 88, 0.14);
+      border: 1px solid rgba(242, 196, 109, 0.35);
+      background: #0a0507;
+    }
+
+    .artwork-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .artwork-img.playing { animation: subtlePulse 5s infinite alternate ease-in-out; }
+
+    @keyframes subtlePulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.025); }
+    }
+
+    .track-meta { text-align: center; margin-bottom: 20px; }
+
+    .diptych-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      background: var(--crimson-soft);
+      color: #ff8aa0;
+      border: 1px solid rgba(251, 55, 88, 0.38);
+      margin-bottom: 10px;
+    }
+
+    .current-title {
+      font-family: var(--serif);
+      font-size: 1.44rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .current-inspired {
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .current-artist {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    /* TIMELINE */
+    .timeline-wrap { margin-bottom: 18px; }
+
+    .time-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 225, 210, 0.10);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid rgba(59, 28, 40, 0.85);
+    }
+
+    .time-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson-deep), var(--crimson), var(--gold));
+      border-radius: 10px;
+      position: relative;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 12px rgba(251, 55, 88, 0.42);
+    }
+
+    .time-bar-fill::after {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: -5px;
+      width: 14px;
+      height: 14px;
+      background: #fff4df;
+      border: 2px solid var(--crimson);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--crimson-glow);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .time-bar-bg:hover .time-bar-fill::after { opacity: 1; }
+
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-family: var(--mono);
+    }
+
+    /* CONTROLS */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    .ctrl-btn:hover { color: var(--text); transform: scale(1.1); }
+
+    .ctrl-btn.active {
+      color: var(--gold);
+      filter: drop-shadow(0 0 6px rgba(242, 196, 109, 0.5));
+    }
+
+    .btn-play {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(251, 55, 88, 0.42);
+    }
+
+    .btn-play:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #ff5874, var(--crimson));
+      color: #ffffff;
+      box-shadow: 0 8px 28px rgba(251, 55, 88, 0.56);
+    }
+
+    /* VOLUME */
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 10px;
+    }
+
+    .vol-icon { color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+    .vol-icon:hover { color: var(--gold); }
+
+    .vol-slider {
+      width: 130px;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 225, 210, 0.14);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(242, 196, 109, 0.55);
+      cursor: pointer;
+    }
+
+    .vol-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(242, 196, 109, 0.55);
+      cursor: pointer;
+    }
+
+    /* PLAYLIST COLUMN (RIGHT) */
+    .playlist-card {
+      background: linear-gradient(180deg, rgba(23, 13, 18, 0.92), rgba(16, 9, 13, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .playlist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .playlist-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 7px;
+    }
+
+    .playlist-title {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      line-height: 1.15;
+    }
+
+    .playlist-subtitle {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .playlist-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: right;
+      letter-spacing: 0.6px;
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+
+    .playlist-count strong { color: var(--gold); font-weight: 700; }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      background: rgba(255, 225, 210, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .track-item:hover {
+      background: rgba(251, 55, 88, 0.07);
+      transform: translateX(4px);
+      border-color: rgba(251, 55, 88, 0.26);
+    }
+
+    .track-item.active {
+      background: linear-gradient(90deg, rgba(251, 55, 88, 0.18), rgba(242, 196, 109, 0.04));
+      border-color: rgba(251, 55, 88, 0.58);
+      border-left: 3px solid var(--crimson);
+      padding-left: 13px;
+      box-shadow: 0 4px 18px rgba(251, 55, 88, 0.14);
+    }
+
+    .track-idx {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold);
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .track-item.active .track-idx { color: var(--crimson); }
+
+    .track-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(242, 196, 109, 0.28);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .track-info { flex: 1; min-width: 0; }
+
+    .track-name {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #fdf6f8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .track-item.active .track-name { color: var(--gold); }
+
+    .single-pill {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 1px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #d99b38);
+      color: #1c0b05;
+      font-weight: 800;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .track-sub {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .track-badge-mini { color: var(--gold); font-weight: 700; }
+
+    .track-duration {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .track-item.active .track-duration { color: var(--gold); }
+
+    .playing-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      width: 24px;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .track-item.active.is-playing .playing-bars { display: flex; }
+    .track-item.active.is-playing .track-idx { display: none; }
+
+    .bar {
+      width: 3px;
+      background: var(--crimson);
+      box-shadow: 0 0 6px rgba(251, 55, 88, 0.65);
+      animation: jump 0.8s infinite alternate ease-in-out;
+    }
+    .bar:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+    .bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+    .bar:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+
+    @keyframes jump {
+      0% { height: 3px; }
+      100% { height: 14px; }
+    }
+
+    /* MODAL CRÉDITOS Y MÚSICOS */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 3, 5, 0.90);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .modal-card {
+      background: linear-gradient(180deg, #1d0e15, #0e060a);
+      border: 1px solid rgba(242, 196, 109, 0.45);
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 46px rgba(251, 55, 88, 0.16);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.open .modal-card { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.6rem;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--crimson); }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 24px;
+    }
+
+    .modal-section-head {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin: 18px 0 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+
+    .credits-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .credits-grid { grid-template-columns: 1fr; }
+    }
+
+    .credits-grid li {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #f3e6eb;
+    }
+
+    .credits-grid li strong {
+      color: var(--gold);
+      display: block;
+    }
+
+    .credits-grid li span {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .inspired-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: #e4d4db;
+    }
+
+    .inspired-list li strong { color: #ffffff; }
+    .inspired-list li em { color: var(--gold); font-style: normal; }
+
+    .modal-sign {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 20px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.84rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.76rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      border-top: 1px solid var(--line);
+      letter-spacing: 0.4px;
+    }
+
+    footer strong { color: var(--gold); font-weight: 700; letter-spacing: 1.4px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 760px) {
+      header { padding: 14px 18px; flex-wrap: wrap; }
+      .header-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+      .edition-chip { font-size: 0.64rem; padding: 6px 10px; }
+      .brand-title { font-size: 1rem; letter-spacing: 1.6px; }
+      .brand-logo { width: 46px; height: 46px; }
+      main { padding: 22px 14px 34px; gap: 20px; }
+      .player-card, .playlist-card { padding: 20px; border-radius: 18px; }
+      .playlist-header { align-items: flex-start; }
+      .playlist-count { text-align: left; }
+      .track-item { gap: 10px; padding: 10px 12px; }
+      .track-thumb { width: 40px; height: 40px; }
+      .current-title { font-size: 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vinyl-record.spinning,
+      .artwork-img.playing,
+      .bar { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="assets/img/portada_unfilmed_scores.jpg" alt="Portada de Unfilmed Scores" class="brand-logo">
+      <div class="brand-text">
+        <div class="brand-title">Unfilmed Scores</div>
+        <div class="brand-sub">The Research Band · Khem Aura Records · 2027</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="khem_aura_records.html#studio" class="btn-credits" style="text-decoration: none;">← Khem Aura Records</a>
+      <span class="edition-chip"><span class="dot"></span>Banda Sonora Conceptual · One-Stop</span>
+      <button class="btn-credits" onclick="toggleModal(true)" title="Ver créditos, músicos e inspiración">
+        🎬 Créditos &amp; Músicos
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP -->
+  <main>
+    <!-- LEFT: CURRENT TRACK PLAYER -->
+    <section class="player-card">
+      <!-- CONMUTADOR TOCADISCOS / PORTADA -->
+      <div class="view-switcher" role="tablist" aria-label="Vista del reproductor">
+        <button class="view-tab active" id="tabTurntable" onclick="setPlayerView('turntable')" role="tab" aria-selected="true">Tocadiscos</button>
+        <button class="view-tab" id="tabCover" onclick="setPlayerView('cover')" role="tab" aria-selected="false">Portada</button>
+      </div>
+
+      <!-- TOCADISCOS VIRTUAL (VINILO RUBÍ CARMESÍ) -->
+      <div class="turntable-wrap" id="turntableWrap">
+        <div class="platter-base">
+          <div class="vinyl-record" id="vinylRecord" onclick="togglePlay()" title="Clic para reproducir / pausar" role="button" aria-label="Reproducir o pausar">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-sheen"></div>
+            <div class="center-label">
+              <img id="vinylLabelImg" src="assets/img/portada_unfilmed_scores.jpg" alt="Galleta del vinilo con Alba" class="center-label-img">
+              <div class="center-label-tag">KAR · 33 ⅓ RPM</div>
+            </div>
+            <div class="center-spindle"></div>
+          </div>
+        </div>
+
+        <div class="tonearm-assembly">
+          <div class="tonearm-pivot">
+            <div class="tonearm-counterweight"></div>
+          </div>
+          <div class="tonearm-rest"></div>
+          <div class="tonearm-rod-wrapper cue-lifted" id="tonearmRodWrapper" style="transform: rotate(-28deg);">
+            <svg class="tonearm-rod-svg" viewBox="0 0 180 380" aria-hidden="true">
+              <defs>
+                <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b727a" />
+                  <stop offset="35%" stop-color="#fff4e0" />
+                  <stop offset="60%" stop-color="#d2b4be" />
+                  <stop offset="100%" stop-color="#4d323b" />
+                </linearGradient>
+                <linearGradient id="headshellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3a1622" />
+                  <stop offset="100%" stop-color="#14060b" />
+                </linearGradient>
+              </defs>
+              <path d="M 0,0 C -5,70 -35,140 -20,230 C -10,290 -35,320 -50,350" fill="none" stroke="url(#chromeGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <polygon points="-58,345 -38,348 -45,372 -65,368" fill="url(#headshellGrad)" stroke="#8b6572" stroke-width="1.4" />
+              <rect x="-56" y="365" width="8" height="6" fill="#fb3758" rx="1" />
+              <line x1="-52" y1="371" x2="-54" y2="378" stroke="#f2c46d" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="turntable-rpm-badge">UNFILMED SCORES · 33 ⅓ RPM</div>
+      </div>
+
+      <!-- PORTADA CUADRADA -->
+      <div class="artwork-wrap hidden-view" id="artworkWrap">
+        <img id="artwork" src="assets/img/portada_unfilmed_scores.jpg" alt="Portada de Unfilmed Scores" class="artwork-img">
+      </div>
+
+      <div class="track-meta">
+        <span id="badge" class="diptych-badge">Pista 01 · Instrumental</span>
+        <h2 id="title" class="current-title">Its Possible</h2>
+        <div id="inspired" class="current-inspired">Inspirado en: Ocean's Eleven</div>
+        <div id="artistMeta" class="current-artist">The Research Band · Eduardo R. de Cartagena</div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline-wrap">
+        <div class="time-bar-bg" id="progressContainer" onclick="seek(event)" role="slider" aria-label="Progreso de la pista" tabindex="0">
+          <div class="time-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="time-labels">
+          <span id="currentTime">0:00</span>
+          <span id="totalDuration">3:58</span>
+        </div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Aleatorio" aria-label="Aleatorio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+
+        <button class="ctrl-btn" onclick="prevTrack()" title="Anterior" aria-label="Pista anterior">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+
+        <button class="ctrl-btn btn-play" id="playBtn" onclick="togglePlay()" title="Reproducir / Pausa" aria-label="Reproducir o pausar">
+          <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+
+        <button class="ctrl-btn" onclick="nextTrack()" title="Siguiente" aria-label="Pista siguiente">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+
+        <button class="ctrl-btn" id="loopBtn" onclick="toggleLoop()" title="Repetir" aria-label="Repetir pista">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+      </div>
+
+      <!-- VOLUME -->
+      <div class="volume-wrap">
+        <div class="vol-icon" onclick="toggleMute()" title="Silenciar" role="button" aria-label="Silenciar">
+          <svg id="volIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        </div>
+        <input type="range" id="volumeSlider" class="vol-slider" min="0" max="1" step="0.01" value="0.9" oninput="setVolume(this.value)" aria-label="Volumen">
+      </div>
+    </section>
+
+    <!-- RIGHT: PLAYLIST -->
+    <section class="playlist-card">
+      <div class="playlist-header">
+        <div>
+          <div class="playlist-eyebrow">Banda Sonora Original · Sync &amp; Cinema</div>
+          <h3 class="playlist-title">Unfilmed Scores</h3>
+          <div class="playlist-subtitle">The Research Band · Khem Aura Records · 2027</div>
+        </div>
+        <div class="playlist-count">
+          <strong>12 pistas</strong> · 53:15<br>
+          6 Vocales · 6 Instrumentales
+        </div>
+      </div>
+      <div class="track-list" id="trackListContainer">
+        <!-- Renderizado por JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CRÉDITOS Y MÚSICOS -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="toggleModal(false)" aria-label="Cerrar">&times;</button>
+      <h3 class="modal-title" id="modalTitle">🎬 Créditos Oficiales — Unfilmed Scores</h3>
+
+      <div class="modal-section-head">Músicos · The Research Band</div>
+      <ul class="credits-grid">
+        <li><strong>Eduardo "EDU" R. de Cartagena</strong><span>Composición, Dirección Musical, Voz Solista, Bajo Fretless, Piano, Teclados</span></li>
+        <li><strong>Nara Blue</strong><span>Voz Solista Femenina (cortes 06 y 11), Teclados, Coros, Percusión</span></li>
+        <li><strong>Alba Cisneros Montalbán</strong><span>Violín, Viola, Cuerdas (Protagonista de Portada)</span></li>
+        <li><strong>Luca Alessandro Fiammetti</strong><span>Guitarra Jazz Fusion &amp; Guitarra Lírica</span></li>
+        <li><strong>Erik Solberg Andrade</strong><span>Saxofón Soprano &amp; Tenor, EWI</span></li>
+        <li><strong>Hiroshi Tanaka</strong><span>Batería y Percusiones</span></li>
+      </ul>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+        <strong style="color:var(--gold);">Arte de portada:</strong> DudeDuArt Gallery · <strong style="color:var(--gold);">Estudio:</strong> Estudios Centrales TRB (Madrid) · <strong style="color:var(--gold);">Derechos:</strong> 100% One-Stop · SGAE Socio Nº 29.751.
+      </p>
+
+      <div class="modal-section-head">Inspirado en (Mapa Cinematográfico)</div>
+      <ul class="inspired-list">
+        <li><strong>01. Its Possible</strong> (3:58) — <em>Inspirado en: Ocean's Eleven</em></li>
+        <li><strong>02. Red Carpet Show</strong> (3:49) — <em>Inspirado en: Arthur</em></li>
+        <li><strong>03. Crystal Radio</strong> ★ Single Principal (4:34) — <em>Inspirado en: La La Land</em></li>
+        <li><strong>04. North Side East Time</strong> (3:29) — <em>Inspirado en: En la órbita de Beverly Hills Cop / Buddy Movie policial</em></li>
+        <li><strong>05. The Light She Leaves Behind</strong> (5:11) — <em>Inspirado en: Notting Hill</em></li>
+        <li><strong>06. My Soul Will Fly to You</strong> feat. Nara Blue (6:31) — <em>Inspirado en: Titanic</em></li>
+        <li><strong>07. Futur City</strong> (3:42) — <em>Inspirado en: Blade Runner</em></li>
+        <li><strong>08. Weooo</strong> (3:01) — <em>Inspirado en: Heat (1995)</em></li>
+        <li><strong>09. More and More</strong> (3:55) — <em>Inspirado en: Superdetective en Hollywood (Beverly Hills Cop)</em></li>
+        <li><strong>10. Chips on the Table Green</strong> (5:33) — <em>Inspirado en: House of Cards</em></li>
+        <li><strong>11. Behind the Glass</strong> feat. Nara Blue (4:18) — <em>Inspirado en: Casino Royale</em></li>
+        <li><strong>12. We Don't Need Another Hero</strong> (5:14) — <em>Inspirado en: Mad Max</em></li>
+      </ul>
+
+      <div class="modal-sign">
+        <span>Eduardo Ramírez de Cartagena · SGAE Nº 29.751</span>
+        <span style="color:var(--gold);">Khem Aura Records · The Research Band © 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>UNFILMED SCORES</strong> · The Research Band · 2027<br>
+    Obra Original de Eduardo Ramírez de Cartagena · Khem Aura Records &copy; 2027 · 100% One-Stop Sync<br>
+    Portada: Alba Cisneros Montalbán (DudeDuArt Gallery)
+  </footer>
+
+  <!-- AUDIO ELEMENT -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script>
+    const COVER = 'assets/img/portada_unfilmed_scores.jpg';
+
+    const tracks = [
+      { num: 1,  title: 'Its Possible',                file: 'assets/audio/unfilmed_scores/Its Possible.mp3',                cover: COVER, dur: '3:58', tipo: 'Instrumental', inspired: "Ocean's Eleven",                                       musicos: 'The Research Band · Eduardo R. de Cartagena', single: false },
+      { num: 2,  title: 'Red Carpet Show',             file: 'assets/audio/unfilmed_scores/Red Carpet Show.mp3',             cover: COVER, dur: '3:49', tipo: 'Vocal',        inspired: 'Arthur',                                               musicos: 'The Research Band · Eduardo R. de Cartagena', single: false },
+      { num: 3,  title: 'Crystal Radio',               file: 'assets/audio/unfilmed_scores/Crystal Radio.mp3',               cover: COVER, dur: '4:34', tipo: 'Vocal',        inspired: 'La La Land',                                           musicos: 'The Research Band · Eduardo R. de Cartagena', single: true  },
+      { num: 4,  title: 'North Side East Time',        file: 'assets/audio/unfilmed_scores/North Side East Time.mp3',        cover: COVER, dur: '3:29', tipo: 'Instrumental', inspired: 'En la órbita de Beverly Hills Cop / Buddy Movie',     musicos: 'The Research Band · Eduardo R. de Cartagena', single: false },
+      { num: 5,  title: 'The Light She Leaves Behind', file: 'assets/audio/unfilmed_scores/The Light She Leaves Behind.mp3', cover: COVER, dur: '5:11', tipo: 'Vocal',        inspired: 'Notting Hill',                                         musicos: 'The Research Band · Eduardo R. de Cartagena', single: false },
+      { num: 6,  title: 'My Soul Will Fly to You',     file: 'assets/audio/unfilmed_scores/My Soul Will Fly to You.mp3',     cover: COVER, dur: '6:31', tipo: 'Vocal',        inspired: 'Titanic',                                              musicos: 'Nara Blue (Voz) · The Research Band',         single: false },
+      { num: 7,  title: 'Futur City',                  file: 'assets/audio/unfilmed_scores/Futur City.mp3',                  cover: COVER, dur: '3:42', tipo: 'Instrumental', inspired: 'Blade Runner',                                         musicos: 'The Research Band · Eduardo R. de Cartagena', single: false },
+      { num: 8,  title: 'Weooo',                       file: 'assets/audio/unfilmed_scores/Weooo.mp3',                       cover: COVER, dur: '3:01', tipo: 'Instrumental (Coro)', inspired: 'Heat (1995)',                                   musicos: 'The Research Band · Coro y Secciones',        single: false },
+      { num: 9,  title: 'More and More',               file: 'assets/audio/unfilmed_scores/More and More.mp3',               cover: COVER, dur: '3:55', tipo: 'Instrumental', inspired: 'Superdetective en Hollywood (Beverly Hills Cop)',      musicos: 'The Research Band · Eduardo R. de Cartagena', single: false },
+      { num: 10, title: 'Chips on the Table Green',    file: 'assets/audio/unfilmed_scores/Chips on the Table Green.mp3',    cover: COVER, dur: '5:33', tipo: 'Instrumental', inspired: 'House of Cards',                                       musicos: 'The Research Band · Alba Cisneros (Violín)',  single: false },
+      { num: 11, title: 'Behind the Glass',            file: 'assets/audio/unfilmed_scores/Behind the Glass.mp3',            cover: COVER, dur: '4:18', tipo: 'Vocal',        inspired: 'Casino Royale',                                        musicos: 'Nara Blue (Voz) · The Research Band',         single: false },
+      { num: 12, title: "We Don't Need Another Hero",  file: 'assets/audio/unfilmed_scores/We Don\'t Need Another Hero.mp3',  cover: COVER, dur: '5:14', tipo: 'Vocal',        inspired: 'Mad Max',                                              musicos: 'The Research Band · Eduardo R. de Cartagena', single: false }
+    ];
+
+    let currentIndex = 0;
+    let isPlaying = false;
+    let isShuffle = false;
+    let isLoop = false;
+    let previousVolume = 0.9;
+
+    const audio = document.getElementById('audioPlayer');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const artwork = document.getElementById('artwork');
+    const titleEl = document.getElementById('title');
+    const badgeEl = document.getElementById('badge');
+    const inspiredEl = document.getElementById('inspired');
+    const artistMetaEl = document.getElementById('artistMeta');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalDurationEl = document.getElementById('totalDuration');
+    const trackListContainer = document.getElementById('trackListContainer');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const loopBtn = document.getElementById('loopBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volIcon = document.getElementById('volIcon');
+    const vinylRecord = document.getElementById('vinylRecord');
+    const vinylLabelImg = document.getElementById('vinylLabelImg');
+    const tonearmRodWrapper = document.getElementById('tonearmRodWrapper');
+    const turntableWrap = document.getElementById('turntableWrap');
+    const artworkWrap = document.getElementById('artworkWrap');
+    const tabTurntable = document.getElementById('tabTurntable');
+    const tabCover = document.getElementById('tabCover');
+
+    const REST_ANGLE = -28;
+
+    function getTrackArmAngle(index) {
+      return 8 + (index * 1.75);
+    }
+
+    function setPlayerView(view) {
+      const showDeck = view === 'turntable';
+      turntableWrap.classList.toggle('hidden-view', !showDeck);
+      artworkWrap.classList.toggle('hidden-view', showDeck);
+      tabTurntable.classList.toggle('active', showDeck);
+      tabCover.classList.toggle('active', !showDeck);
+      tabTurntable.setAttribute('aria-selected', String(showDeck));
+      tabCover.setAttribute('aria-selected', String(!showDeck));
+    }
+
+    const playSvg = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+    const pauseSvg = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+    const volHighSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+    const volMuteSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+
+    function init() {
+      renderPlaylist();
+      loadTrack(0, false);
+      audio.volume = 0.9;
+
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('ended', onTrackEnded);
+      audio.addEventListener('loadedmetadata', () => {
+        const exact = formatTime(audio.duration);
+        totalDurationEl.textContent = exact;
+        if (tracks[currentIndex]) {
+          tracks[currentIndex].dur = exact;
+          const row = document.getElementById(`track-duration-${currentIndex}`);
+          if (row) row.textContent = exact;
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlay();
+        } else if (e.code === 'ArrowRight' && audio.duration) {
+          audio.currentTime = Math.min(audio.currentTime + 5, audio.duration);
+        } else if (e.code === 'ArrowLeft' && audio.duration) {
+          audio.currentTime = Math.max(audio.currentTime - 5, 0);
+        }
+      });
+    }
+
+    function renderPlaylist() {
+      trackListContainer.innerHTML = '';
+      tracks.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = `track-item ${i === currentIndex ? 'active' : ''}`;
+        item.id = `track-item-${i}`;
+        item.onclick = () => loadTrack(i, true);
+        const singleBadge = t.single ? '<span class="single-pill">★ Single</span>' : '';
+        item.innerHTML = `
+          <div class="track-idx">${String(t.num).padStart(2, '0')}</div>
+          <div class="playing-bars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+          <img src="${t.cover}" alt="Portada de ${t.title}" class="track-thumb" loading="lazy">
+          <div class="track-info">
+            <div class="track-name"><span>${t.title}</span>${singleBadge}</div>
+            <div class="track-sub">
+              <span class="track-badge-mini">Inspirado en: ${t.inspired}</span>
+              <span>·</span>
+              <span>${t.tipo}</span>
+            </div>
+          </div>
+          <div class="track-duration" id="track-duration-${i}">${t.dur}</div>
+        `;
+        trackListContainer.appendChild(item);
+      });
+    }
+
+    function loadTrack(index, autoPlay = true) {
+      currentIndex = index;
+      const track = tracks[currentIndex];
+
+      audio.src = track.file;
+      titleEl.textContent = track.title;
+      badgeEl.textContent = `Pista ${String(track.num).padStart(2, '0')} · ${track.tipo}${track.single ? ' · ★ SINGLE' : ''}`;
+      inspiredEl.textContent = `Inspirado en: ${track.inspired}`;
+      artistMetaEl.textContent = track.musicos;
+      artwork.src = track.cover;
+      vinylLabelImg.src = track.cover;
+      totalDurationEl.textContent = track.dur;
+      currentTimeEl.textContent = '0:00';
+      progressBar.style.width = '0%';
+
+      updatePlaylistUI();
+
+      if (autoPlay) {
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayUI();
+        }).catch(e => {
+          console.log('Playback error:', e);
+        });
+      } else {
+        isPlaying = false;
+        tonearmRodWrapper.style.transform = `rotate(${REST_ANGLE}deg)`;
+        updatePlayUI();
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          updatePlayUI();
+        }).catch(e => {
+          console.log('Playback error:', e);
+        });
+      }
+      updatePlayUI();
+    }
+
+    function updatePlayUI() {
+      playIcon.innerHTML = isPlaying ? pauseSvg : playSvg;
+      playBtn.setAttribute('aria-label', isPlaying ? 'Pausar' : 'Reproducir');
+      if (isPlaying) {
+        artwork.classList.add('playing');
+        vinylRecord.classList.add('spinning');
+        tonearmRodWrapper.style.transform = `rotate(${getTrackArmAngle(currentIndex)}deg)`;
+        tonearmRodWrapper.classList.remove('cue-lifted');
+      } else {
+        artwork.classList.remove('playing');
+        vinylRecord.classList.remove('spinning');
+        tonearmRodWrapper.classList.add('cue-lifted');
+      }
+      updatePlaylistUI();
+    }
+
+    function updatePlaylistUI() {
+      document.querySelectorAll('.track-item').forEach((item, i) => {
+        if (i === currentIndex) {
+          item.classList.add('active');
+          item.classList.toggle('is-playing', isPlaying);
+        } else {
+          item.classList.remove('active', 'is-playing');
+        }
+      });
+    }
+
+    function nextTrack() {
+      if (isShuffle) {
+        let rand = Math.floor(Math.random() * tracks.length);
+        while (rand === currentIndex && tracks.length > 1) {
+          rand = Math.floor(Math.random() * tracks.length);
+        }
+        loadTrack(rand, true);
+      } else {
+        const next = (currentIndex + 1) % tracks.length;
+        loadTrack(next, true);
+      }
+    }
+
+    function prevTrack() {
+      if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+      } else {
+        const prev = (currentIndex - 1 + tracks.length) % tracks.length;
+        loadTrack(prev, true);
+      }
+    }
+
+    function onTrackEnded() {
+      if (isLoop) {
+        audio.currentTime = 0;
+        audio.play();
+      } else {
+        nextTrack();
+      }
+    }
+
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle('active', isShuffle);
+    }
+
+    function toggleLoop() {
+      isLoop = !isLoop;
+      loopBtn.classList.toggle('active', isLoop);
+    }
+
+    function updateProgress() {
+      if (audio.duration) {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressBar.style.width = percent + '%';
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+      }
+    }
+
+    function seek(e) {
+      const container = document.getElementById('progressContainer');
+      const rect = container.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const width = rect.width;
+      if (audio.duration) {
+        const ratio = Math.min(Math.max(clickX / width, 0), 1);
+        audio.currentTime = ratio * audio.duration;
+      }
+    }
+
+    function formatTime(seconds) {
+      if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+      const total = Math.round(seconds);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function setVolume(val) {
+      audio.volume = val;
+      volIcon.innerHTML = Number(val) === 0 ? volMuteSvg : volHighSvg;
+    }
+
+    function toggleMute() {
+      if (audio.volume > 0) {
+        previousVolume = audio.volume;
+        audio.volume = 0;
+        volumeSlider.value = 0;
+        volIcon.innerHTML = volMuteSvg;
+      } else {
+        audio.volume = previousVolume || 0.8;
+        volumeSlider.value = audio.volume;
+        volIcon.innerHTML = volHighSvg;
+      }
+    }
+
+    function toggleModal(show) {
+      const modal = document.getElementById('modalOverlay');
+      modal.classList.toggle('open', show);
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'modalOverlay') toggleModal(false);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape') toggleModal(false);
+    });
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>

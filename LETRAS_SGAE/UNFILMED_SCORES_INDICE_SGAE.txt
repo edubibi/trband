@@ -1,0 +1,84 @@
+ÁLBUM: UNFILMED SCORES — The Research Band (Khem Aura Records)
+TITULAR / COMPOSITOR / LETRISTA: Eduardo Ramírez de Cartagena De Gabriel (Socio SGAE Nº 29.751)
+TITULARIDAD: 100% One-Stop (Máster & Editorial)
+MÚSICOS: Eduardo "EDU" R. de Cartagena, Nara Blue, Luca Alessandro Fiammetti, Erik Solberg Andrade, Alba Cisneros Montalbán, Hiroshi Tanaka
+
+================================================================================
+LISTADO DEFINITIVO DE PISTAS (ORDEN 01 -> 12 · AUDITORÍA MP3/WAV COMPLETA)
+================================================================================
+
+01. ITS POSSIBLE
+    - Tipo: Instrumental (100% Música — sin letra)
+    - Duración: 03:58
+    - Inspirado en: Ocean's Eleven
+
+02. RED CARPET SHOW
+    - Tipo: Vocal
+    - Duración: 03:49
+    - Inspirado en: Arthur
+    - Letra SGAE: RED_CARPET_SHOW_SGAE.txt
+
+03. CRYSTAL RADIO  [★ SINGLE PRINCIPAL DEL ÁLBUM]
+    - Tipo: Vocal
+    - Duración: 04:34
+    - Inspirado en: La La Land
+    - Letra SGAE: CRYSTAL_RADIO_SGAE.txt
+
+04. NORTH SIDE EAST TIME
+    - Tipo: Instrumental (100% Música — sin letra)
+    - Duración: 03:29
+    - Inspirado en: En la órbita de Beverly Hills Cop / Buddy Movie policial
+
+05. THE LIGHT SHE LEAVES BEHIND
+    - Tipo: Vocal
+    - Duración: 05:11
+    - Inspirado en: Notting Hill
+    - Letra SGAE: THE_LIGHT_SHE_LEAVES_BEHIND_SGAE.txt
+
+06. MY SOUL WILL FLY TO YOU  (feat. Nara Blue)
+    - Tipo: Vocal (cantada por Nara Blue)
+    - Duración: 06:31
+    - Inspirado en: Titanic
+    - Letra SGAE: MY_SOUL_WILL_FLY_TO_YOU_SGAE.txt
+
+07. FUTUR CITY
+    - Tipo: Instrumental (100% Música — sin letra)
+    - Duración: 03:42
+    - Inspirado en: Blade Runner
+
+08. WEOOO
+    - Tipo: Instrumental (con coro/vocalización cantando el título "Weooo" — sin letra literaria en SGAE)
+    - Duración: 03:01
+    - Inspirado en: Heat (1995)
+
+09. MORE AND MORE
+    - Tipo: Instrumental (100% Música — sin letra)
+    - Duración: 03:55
+    - Inspirado en: Superdetective en Hollywood (Beverly Hills Cop)
+
+10. CHIPS ON THE TABLE GREEN
+    - Tipo: Instrumental (100% Música — sin letra)
+    - Duración: 05:33
+    - Inspirado en: House of Cards
+
+11. BEHIND THE GLASS  (feat. Nara Blue)
+    - Tipo: Vocal (cantada por Nara Blue)
+    - Duración: 04:18
+    - Inspirado en: Casino Royale
+    - Letra SGAE: BEHIND_THE_GLASS_SGAE.txt
+
+12. WE DON'T NEED ANOTHER HERO
+    - Tipo: Vocal
+    - Duración: 05:14
+    - Inspirado en: Mad Max
+    - Letra SGAE: WE_DONT_NEED_ANOTHER_HERO_SGAE.txt
+
+================================================================================
+RESUMEN DEFINITIVO (12 PISTAS · 53:15 TOTAL)
+================================================================================
+- Vocales con letra SGAE (6): 02, 03 (★ Single), 05, 06, 11, 12
+- Instrumentales 100% Música SGAE (6): 01, 04, 07, 08 (coro título), 09, 10
+- Créditos completos: TRBANDMUSIC_ES/_DOCUMENTACION/CREDITOS_UNFILMED_SCORES.md
+- Portada web lista: TRBANDMUSIC_ES/assets/img/portada_unfilmed_scores.jpg
+- Carpeta MP3/WAV limpios: C:\Users\Usuario\Desktop\AUDACITy MIX\CINE\ (y DISCO wav\)
+- Carpeta másteres 4K: C:\Users\Usuario\Desktop\UNFILMED_SCORES_MASTER\

@@ -845,6 +845,14 @@
                     </div>
                 </div>
 
+                <div class="tab-album-btn" id="tab-album-9" onclick="cargarAlbum(9)">
+                    <img src="assets/img/portada_unfilmed_scores.jpg" alt="Unfilmed Scores">
+                    <div class="tab-info">
+                        <div class="tab-name">Unfilmed Scores</div>
+                        <div class="tab-tag">Film Score · Cinema</div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- CONTENEDOR MAESTRO DEL REPRODUCTOR -->
@@ -988,6 +996,17 @@
                     <div class="btn-disco-row">
                         <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(8)">▶ Cargar en Reproductor</button>
                         <button class="btn-disco btn-comprar" onclick="alert('Álbum disponible en descarga digital de alta calidad. Contacta con nosotros para adquirir el máster original.')">💿 Comprar Digital · 9€</button>
+                    </div>
+                </div>
+
+                <!-- DISCO 10: UNFILMED SCORES -->
+                <div class="disco-card">
+                    <img src="assets/img/portada_unfilmed_scores.jpg" class="disco-cover" alt="Unfilmed Scores">
+                    <h3 class="disco-titulo">Unfilmed Scores</h3>
+                    <div class="disco-year">2027 · Film Score / Jazz Fusion (12 Tracks · 53:15)</div>
+                    <div class="btn-disco-row">
+                        <button class="btn-disco btn-cargar" onclick="cargarAlbumYSubir(9)">▶ Cargar en Reproductor</button>
+                        <a href="tocadiscos_unfilmed_scores.html" class="btn-disco btn-comprar" style="border-color: #fb3758; color: #ff8aa0;">🎬 Tocadiscos Cine</a>
                     </div>
                 </div>
 
@@ -1246,6 +1265,26 @@
                     { name: "12. Where the Pieces Fell (碎片落下的地方)", url: "assets/audio_tao/Where the Pieces Fell.mp3" },
                     { name: "13. The Turning of the Tide (潮汐转向)", url: "assets/audio_tao/The Turning of the Tide .mp3" },
                     { name: "14. A Single Spanish Step (西班牙舞步)", url: "assets/audio_tao/A Single Spanish Step (instrumental).mp3" }
+                ]
+            },
+            {
+                id: 9,
+                titulo: "Unfilmed Scores",
+                cover: "assets/img/portada_unfilmed_scores.jpg",
+                tag: "2027 · Film Score / Jazz Fusion",
+                tracks: [
+                    { name: "01. Its Possible (Ocean's Eleven)", url: "assets/audio/unfilmed_scores/Its Possible.mp3" },
+                    { name: "02. Red Carpet Show (Arthur)", url: "assets/audio/unfilmed_scores/Red Carpet Show.mp3" },
+                    { name: "03. Crystal Radio ★ Single (La La Land)", url: "assets/audio/unfilmed_scores/Crystal Radio.mp3" },
+                    { name: "04. North Side East Time (Beverly Hills Cop orbit)", url: "assets/audio/unfilmed_scores/North Side East Time.mp3" },
+                    { name: "05. The Light She Leaves Behind (Notting Hill)", url: "assets/audio/unfilmed_scores/The Light She Leaves Behind.mp3" },
+                    { name: "06. My Soul Will Fly to You ft. Nara Blue (Titanic)", url: "assets/audio/unfilmed_scores/My Soul Will Fly to You.mp3" },
+                    { name: "07. Futur City (Blade Runner)", url: "assets/audio/unfilmed_scores/Futur City.mp3" },
+                    { name: "08. Weooo (Heat 1995)", url: "assets/audio/unfilmed_scores/Weooo.mp3" },
+                    { name: "09. More and More (Superdetective en Hollywood)", url: "assets/audio/unfilmed_scores/More and More.mp3" },
+                    { name: "10. Chips on the Table Green (House of Cards)", url: "assets/audio/unfilmed_scores/Chips on the Table Green.mp3" },
+                    { name: "11. Behind the Glass ft. Nara Blue (Casino Royale)", url: "assets/audio/unfilmed_scores/Behind the Glass.mp3" },
+                    { name: "12. We Don't Need Another Hero (Mad Max)", url: "assets/audio/unfilmed_scores/We Don't Need Another Hero.mp3" }
                 ]
             }
         ];
